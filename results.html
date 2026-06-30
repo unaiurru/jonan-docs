@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Resultados y metricas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html" class="active"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">05 · resultados</p>
+        <h1>Resultados y metricas</h1>
+        <p class="lead">Fiabilidad y known-groups medidos sobre pose sintetica. Cada numero y cada grafica, explicados en llano.</p>
+      </header>
+      
+      <section>
+        <div class="callout bad">
+          <h4>Como leer estos numeros sin enganarte</h4>
+          <p>Todo lo de esta pagina es sobre <span class="term" title="Keypoints generados por un modelo matematico de la sentadilla, donde se conoce la verdad por construccion. Sustituye a YOLO para probar SOLO las reglas.">pose sintetica</span>:
+          valida la <strong>capa de reglas, no la vision</strong>. La separacion casi
+          perfecta (<span class="term" title="Area bajo la curva ROC: probabilidad (0.5 a 1.0) de que el sistema ordene bien un caso bueno frente a uno malo. 1.0 = separacion perfecta; 0.5 = azar.">AUROC</span> = 1.0) es <strong>esperable y <span class="term" title="Resultado &#x27;circular por construccion&#x27;: sale perfecto porque se mide con la misma regla con la que se genero el dato. No prueba exactitud sobre video real.">circular</span></strong>:
+          la pose se genera con la misma convencion angular que mide la regla, asi que la
+          regla "acierta" por construccion. <strong>No</strong> es prueba de exactitud
+          sobre video real, solo de que la regla responde al parametro que inyectamos.</p>
+        </div>
+        <div class="kpis"><div class="kpi"><div class="v">0.999</div><div class="l">ICC profundidad</div></div><div class="kpi"><div class="v">0.996</div><div class="l">ICC FPPA pico</div></div><div class="kpi"><div class="v">0.773</div><div class="l">ICC score 0-100</div></div><div class="kpi"><div class="v">1.000</div><div class="l">AUROC known-groups</div></div></div>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Cuatro numeros resumen: tres ICC (estabilidad de profundidad, FPPA y score) y el AUROC de separacion de grupos.</dd></div><div><dt>Que significa</dt><dd>Los ICC cercanos a 1 dicen que las medidas casi no varian al repetirlas; el AUROC de 1.0 dice que separa bueno de malo a la perfeccion (pero de forma circular).</dd></div><div><dt>Por que importa</dt><dd>Son el titular de la validacion. Los siguientes apartados los desglosan con sus tablas y graficas, siempre con el asterisco de 'sintetico y circular'.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Fiabilidad: ¿da lo mismo si lo repites? (E1)</h2>
+        
+      <table>
+        <thead><tr><th>Metrica</th><th class="num">ICC(2,1)</th><th class="num">SEM</th><th class="num">MDC95</th><th>Veredicto</th></tr></thead>
+        <tbody>
+          <tr><td>Profundidad (shortfall)</td><td class="num win">0.999</td><td class="num">0.376&deg;</td><td class="num">1.042&deg;</td><td><span class="badge b-win">excelente</span></td></tr>
+          <tr><td>FPPA pico (ratio)</td><td class="num win">0.996</td><td class="num">0.008</td><td class="num">0.021</td><td><span class="badge b-win">excelente</span></td></tr>
+          <tr><td>Score 0-100 (puntos)</td><td class="num">0.773</td><td class="num">4.569</td><td class="num">12.665</td><td><span class="badge b-win">bueno</span></td></tr>
+        </tbody>
+        <caption>FIG. 05.1 &mdash; Fiabilidad test-retest (fuente: 05_experimentos/output/results/reliability.json). SEM/MDC de profundidad en grados; FPPA en ratio; score en puntos.</caption>
+      </table>
+    
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Por cada metrica, tres columnas: ICC (estabilidad, 0 a 1), SEM (ruido tipico en sus unidades) y MDC95 (cambio minimo fiable). La profundidad esta en grados, el FPPA en ratio, el score en puntos.</dd></div><div><dt>Que significa</dt><dd>Profundidad y FPPA tienen ICC &gt;0.99 (practicamente identicos al repetir) y SEM minusculo. El score tiene ICC 0.773 (bueno) con MDC95 de 12.665 puntos: cambios menores que eso pueden ser ruido.</dd></div><div><dt>Por que importa</dt><dd>Te dice cuanto fiarte de cada numero. Por ejemplo, si tu score sube menos de 12.665 puntos entre dos intentos, todavia no es una mejora segura.</dd></div></dl></div>
+        <figure><img src="assets/reliability_icc.png" alt="Fiabilidad test-retest: ICC(2,1) por metrica (E1)."><figcaption>FIG. 05.3 &mdash; Fiabilidad test-retest: ICC(2,1) por metrica (E1).</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Un grafico de barras: una barra por metrica, su altura es el ICC (0 a 1). La linea marca el umbral de 'excelente' (0.90).</dd></div><div><dt>Que significa</dt><dd>Profundidad y FPPA superan con holgura el 0.90; el score se queda en 'bueno'. Cuanto mas alta la barra, mas se parece la medida a si misma al repetirla.</dd></div><div><dt>Por que importa</dt><dd>Visualiza de un golpe que las senales geometricas son rocosas y que la puntuacion agregada, al combinar varias reglas con saltos, es algo mas variable (pero aun buena).</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Known-groups: ¿distingue bien de mal? (E3)</h2>
+        
+      <table>
+        <thead><tr><th>Contraste</th><th class="num">AUROC</th><th class="num">Cliff's &delta;</th><th class="num">Cohen's d</th><th class="num">LoA-width</th></tr></thead>
+        <tbody>
+          <tr><td>FPPA (valgo alto vs 0)</td><td class="num win">1.000</td><td class="num win">1.000</td><td class="num win">15.357</td><td class="num">0.103 (ratio)</td></tr>
+          <tr><td>Profundidad (corto vs profundo)</td><td class="num win">1.000</td><td class="num win">1.000</td><td class="num win">14.938</td><td class="num">11.868&deg;</td></tr>
+        </tbody>
+        <caption>FIG. 05.2 &mdash; Known-groups (fuente: 05_experimentos/output/results/known_groups.json). Objetivos: AUROC &ge;0.90, Cliff's &delta; &ge;0.47, Cohen's d &ge;0.8.</caption>
+      </table>
+    
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Por cada contraste (valgo alto vs 0, y profundidad corta vs profunda): AUROC (0.5 azar, 1 perfecto), Cliff's delta y Cohen's d (tamano de la separacion) y el ancho de los limites de acuerdo (LoA).</dd></div><div><dt>Que significa</dt><dd>AUROC y Cliff's delta valen 1.0 y la d es enorme: los grupos no se solapan nada. Pero esto es circular &mdash; los casos 'malos' se construyeron con mucho valgo/poca profundidad medidos con la misma vara.</dd></div><div><dt>Por que importa</dt><dd>Confirma que las reglas reaccionan al defecto correcto y en la direccion correcta. Lo que NO confirma es exactitud en personas reales; para eso hace falta ground-truth.</dd></div></dl></div>
+        <figure><img src="assets/known_groups_roc.png" alt="Curvas ROC known-groups: separacion buenas vs defectuosas (AUROC = 1.0, circular por construccion)."><figcaption>FIG. 05.4 &mdash; Curvas ROC known-groups: separacion buenas vs defectuosas (AUROC = 1.0, circular por construccion).</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Una curva ROC dibuja, segun mueves el umbral de decision, cuantos malos detectas (eje vertical) frente a cuantos buenos marcas por error (eje horizontal). El area bajo la curva es el AUROC.</dd></div><div><dt>Que significa</dt><dd>La curva sube a la esquina superior izquierda y el area es 1.0: clasificacion perfecta. Pero recuerda: perfecto aqui = circular, no exacto sobre video real.</dd></div><div><dt>Por que importa</dt><dd>Es la imagen tipica de un clasificador 'perfecto'. Saber que es circular evita el error de creer que Jonan ya es un diagnostico fiable.</dd></div></dl></div>
+        <figure><img src="assets/known_groups_dist.png" alt="Distribuciones de la metrica por grupo (bueno vs defectuoso)."><figcaption>FIG. 05.5 &mdash; Distribuciones de la metrica por grupo (bueno vs defectuoso).</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Dos nubes/histogramas, uno por grupo (bueno y defectuoso), mostrando que valores de la metrica toma cada uno.</dd></div><div><dt>Que significa</dt><dd>Las dos nubes estan totalmente separadas, sin zona de solape. Por eso cualquier umbral intermedio los divide sin errores.</dd></div><div><dt>Por que importa</dt><dd>Hace tangible el 'AUROC 1.0': literalmente no hay un caso bueno con valor de malo. Tambien ilustra por que es circular: la separacion es tan limpia porque nosotros la fabricamos.</dd></div></dl></div>
+        <figure><img src="assets/bland_altman.png" alt="Bland-Altman: sesgo y limites de acuerdo del FPPA (screening, no pass/fail de exactitud)."><figcaption>FIG. 05.6 &mdash; Bland-Altman: sesgo y limites de acuerdo del FPPA (screening, no pass/fail de exactitud).</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Un grafico <span class="term" title="Grafico que compara dos medidas dibujando su diferencia frente a su media; muestra el sesgo y los &#x27;limites de acuerdo&#x27; (cuanto pueden discrepar).">Bland-Altman</span> dibuja, para cada caso, la diferencia entre dos medidas frente a su media. La linea central es el sesgo; las dos lineas de fuera son los limites de acuerdo (hasta cuanto pueden discrepar).</dd></div><div><dt>Que significa</dt><dd>Muestra el margen de acuerdo del FPPA. Su anchura se reporta como CONTEXTO de cuanto varia la medida, no como una prueba de aprobado/suspenso de exactitud.</dd></div><div><dt>Por que importa</dt><dd>Recuerda que el FPPA es <span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span>: su utilidad es alertar, no medir grados exactos. El Bland-Altman pone numero a ese margen.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <div class="callout warn">
+          <h4>Lectura honesta</h4>
+          <p>Todas las metricas medibles en modo honesto cumplen su objetivo
+          <em>en estas condiciones sinteticas</em>. El plano frontal (<span class="term" title="Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.">FPPA</span>) es
+          <strong><span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> 2D</strong>, nunca medida en grados: sus limites de
+          acuerdo se reportan como contexto, no como pass/fail. Lo diagnostico sigue
+          <span class="badge b-out">FUTURO</span>.</p>
+        </div>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>

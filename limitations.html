@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Limitaciones y uso previsto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html" class="active"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">09 · limitaciones</p>
+        <h1>Limitaciones y uso previsto</h1>
+        <p class="lead">Para que sirve Jonan, para que no, y el disclaimer que enmarca cada numero.</p>
+      </header>
+      
+      <section>
+        <h2>Para que sirve (y para que no)</h2>
+        <p>Jonan es una herramienta de <strong><span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> y educacion</strong> de
+        la forma de la sentadilla. Sirve para orientar tu tecnica y darte feedback
+        accionable. <strong>No</strong> es un dispositivo de diagnostico ni una medida
+        clinica; no sustituye la valoracion de un profesional.</p>
+      </section>
+
+      <section>
+        <div class="callout bad">
+          <h4>DISCLAIMER (lee esto antes de interpretar cualquier numero)</h4>
+          <ul class="tight">
+            <li><strong>Screening / educacion, NO diagnostico clinico.</strong> Jonan no
+            diagnostica lesiones ni carga articular.</li>
+            <li><strong><span class="term" title="Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.">FPPA</span> &ne; abduccion 3D.</strong> El valgo se reporta como
+            FPPA (proyeccion 2D en pantalla); sobrestima el movimiento frontal real y no
+            mide momento/carga de rodilla.</li>
+            <li><strong>La separacion casi perfecta es <span class="term" title="Resultado &#x27;circular por construccion&#x27;: sale perfecto porque se mide con la misma regla con la que se genero el dato. No prueba exactitud sobre video real.">circular</span>.</strong>
+            Los resultados known-groups (AUROC 1.0) son sobre <span class="term" title="Keypoints generados por un modelo matematico de la sentadilla, donde se conoce la verdad por construccion. Sustituye a YOLO para probar SOLO las reglas.">pose sintetica</span>
+            generada con la misma convencion angular que mide la regla: no son exactitud
+            sobre video real.</li>
+            <li><strong>Sin <span class="term" title="La &#x27;verdad de referencia&#x27; medida con un metodo fiable (mocap, goniometro, experto). Jonan AUN no la tiene; por eso valida en modo honesto.">ground-truth</span> real todavia.</strong> Se valida la capa
+            de reglas, no la de pose YOLO. Lo diagnostico sigue
+            <span class="badge b-out">FUTURO</span>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Limitaciones conocidas</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Geometricas (una sola camara 2D)</h3>
+            <ul class="tight">
+              <li>Sin informacion fuera del plano observado.</li>
+              <li>Frontal = <span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> (LoA 35-46% del ROM, Wade 2023), nunca medida en grados.</li>
+              <li>Lado lejano en lateral: ~2&times; error &rarr; <span class="term" title="Filtro de calidad: si la entrada es demasiado mala (oclusion, mala camara), el sistema se niega a dar un numero y pide regrabar, en vez de inventarlo.">gating</span> lo niega.</li>
+              <li>Sensible a camara torcida, encuadre y fps bajo.</li>
+            </ul>
+          </div>
+          <div class="card"><h3>Del enfoque sintetico</h3>
+            <ul class="tight">
+              <li>Prueba la capa de REGLAS, no la de POSE (YOLO).</li>
+              <li><span class="term" title="La &#x27;verdad de referencia&#x27; medida con un metodo fiable (mocap, goniometro, experto). Jonan AUN no la tiene; por eso valida en modo honesto.">ground-truth</span>-por-construccion &ne; validez concurrente.</li>
+              <li>El modelo simplifica la variabilidad humana real.</li>
+              <li>El ruido simulado no es el error real de deteccion (que es sesgado y correlacionado).</li>
+              <li>Ropa, luz, resolucion, multi-persona: modos de fallo no simulables.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Dos bloques de limites: los que vienen de usar una sola camara 2D, y los que vienen de validar con datos sinteticos.</dd></div><div><dt>Que significa</dt><dd>Los primeros son fisica: una camara no ve lo que tiene detras ni reconstruye 3D. Los segundos son metodologicos: probar las reglas con datos perfectos no prueba la vision ni el video real.</dd></div><div><dt>Por que importa</dt><dd>Te dan el marco completo para interpretar cualquier numero de Jonan con la cautela justa: ni mas (no es inutil) ni menos (no es un diagnostico).</dd></div></dl></div>
+      </section>
+
+      <section>
+        <div class="callout warn">
+          <h4>Conclusion honesta</h4>
+          <p>El dataset sintetico es la herramienta correcta para <strong>fiabilidad,
+          robustez, gating y known-groups</strong> sin ground-truth, y para regresion
+          determinista de las reglas. <strong>No</strong> sustituye un estudio de
+          validacion con sujetos reales y evaluadores expertos; ese estudio queda pendiente
+          y es el unico que habilitaria las metricas diagnosticas.</p>
+        </div>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>

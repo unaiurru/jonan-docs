@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Vision general</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html" class="active"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">01 · vision general</p>
+        <h1>Vision general</h1>
+        <p class="lead">Que problema resuelve Jonan, como fluye un par de videos hasta el reporte, y un glosario para no perderte.</p>
+      </header>
+      
+      <section>
+        <h2>Que problema resuelve</h2>
+        <p>Aprender a hacer bien una sentadilla normalmente necesita un entrenador que te
+        mire y te corrija. Pero un entrenador no esta siempre disponible, su ojo es
+        subjetivo y no deja registro. <strong>Jonan automatiza esa mirada</strong>: a
+        partir de dos videos tuyos, mide tu tecnica de forma objetiva, repetible y
+        explicada, y te devuelve una puntuacion y consejos. No sustituye al profesional,
+        pero da un cribado (<span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span>) util y barato.</p>
+        <p class="muted">Lo hace sin nada especial: una sola camara 2D (el movil vale),
+        sin sensores, sin marcadores en el cuerpo, sin 3D. Esa simplicidad es su virtud y,
+        a la vez, el origen de sus limites geometricos &mdash;que se documentan en voz alta
+        (ver <a href="robustness.html">06 Robustez</a> y
+        <a href="limitations.html">09 Limitaciones</a>).</p>
+      </section>
+
+      <section>
+        <h2>Que hace exactamente (y que NO hace)</h2>
+        <div class="grid g2">
+          <div class="card"><div class="tick">SI</div><h3>Lo que SI hace</h3>
+            <ul class="tight">
+              <li>Detecta tu postura en cada fotograma (<span class="term" title="Estimacion de la postura del cuerpo a partir de un video normal, sin sensores ni marcadores pegados a la piel; lo hace una red neuronal.">pose markerless</span>).</li>
+              <li>Mide profundidad, valgo (<span class="term" title="Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.">FPPA</span>), equilibrio tronco-tibia, talon, tempo, asimetria y butt wink.</li>
+              <li>Cuenta repeticiones y agrega errores a una puntuacion 0-100.</li>
+              <li>Da feedback textual accionable y videos con el esqueleto superpuesto.</li>
+            </ul>
+          </div>
+          <div class="card"><div class="tick">NO</div><h3>Lo que NO hace</h3>
+            <ul class="tight">
+              <li>No mide en 3D ni la carga real sobre la rodilla.</li>
+              <li>No diagnostica lesiones ni sustituye a un fisio o entrenador.</li>
+              <li>No ve lo que queda fuera del plano de la camara (lado oculto).</li>
+              <li>No garantiza exactitud clinica: el plano frontal es <span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span>, no medida.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Arquitectura del pipeline</h2>
+        <p class="muted">Los mismos 6 pasos del inicio, ahora con los modulos de codigo
+        que los implementan.</p>
+        <div class="pipe"><div class="st"><div class="n">01</div><b>Video</b><span>2 camaras: frontal + lateral</span></div><div class="arrow">&rarr;</div><div class="st"><div class="n">02</div><b>Pose</b><span>YOLOv8-pose, 17 keypoints COCO</span></div><div class="arrow">&rarr;</div><div class="st"><div class="n">03</div><b>Reglas</b><span>6 vivas + 3 nuevas, por vista</span></div><div class="arrow">&rarr;</div><div class="st"><div class="n">04</div><b>Agregacion</b><span>evento -&gt; rep -&gt; sesion (BSA)</span></div><div class="arrow">&rarr;</div><div class="st"><div class="n">05</div><b>Reporte</b><span>score 0-100 + feedback + overlays</span></div></div>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Cada caja es una etapa del procesamiento, de izquierda a derecha: del video crudo (01) hasta el reporte final (05). Las flechas indican que la salida de una etapa es la entrada de la siguiente.</dd></div><div><dt>Que significa</dt><dd>Es una tuberia lineal y trazable: no hay caja negra. La vision (YOLO) esta SEPARADA de las reglas a proposito, para poder validar cada capa por su cuenta.</dd></div><div><dt>Por que importa</dt><dd>Esa separacion es lo que permite la validacion honesta: probamos las reglas inyectando pose perfecta, sin que el ruido de la camara contamine el resultado.</dd></div></dl></div>
+        <div class="grid g3">
+          <div class="card"><div class="tick">core/</div><h3>Pose &rarr; senal</h3>
+            <p class="muted">Geometria <span class="term" title="Conjunto estandar de 17 keypoints (la convencion mas comun en vision por computador) que define que articulaciones se detectan y en que orden.">COCO-17</span>, filtro de mediana 1D, segmentacion de
+            repeticiones y escala corporal en pixeles (<code>core/phases.py</code>).</p></div>
+          <div class="card"><div class="tick">scoring/</div><h3>Reglas &rarr; eventos</h3>
+            <p class="muted">Cada <code>Rule</code> emite senales por fotograma y de ahi
+            un evento de error por repeticion; <code>aggregate.py</code> agrega a
+            severidad de sesion y score 0-100 (logica <span class="term" title="Back Squat Assessment: marco de evaluacion de la sentadilla (Myer 2014) en el que se inspira la agregacion de errores a una puntuacion.">BSA</span>).</p></div>
+          <div class="card"><div class="tick">pose/+api/</div><h3>Vision + HTTP</h3>
+            <p class="muted"><span class="term" title="La red neuronal concreta que Jonan usa para detectar los 17 keypoints en cada fotograma del video.">YOLOv8-pose</span>, cache de pose, overlays con ffmpeg; FastAPI
+            sirve el frontend estatico y la cola de trabajos.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Alcance de la release 2.0</h2>
+        <p>Alcance completo, fijado en el workspace ICM:</p>
+        <ul class="tight">
+          <li><span class="badge b-in">Incluido</span> Cerrar la auditoria:
+          <strong>74 hallazgos</strong> verificados (4 HIGH /
+          27 MEDIUM / 43 LOW); los 4 P0 cerrados.</li>
+          <li><span class="badge b-in">Incluido</span> Metricas nuevas:
+          <strong>asimetria L-R</strong>, <strong><span class="term" title="Cuando la pelvis se &#x27;enrosca&#x27; hacia atras y la zona lumbar se flexiona antes de tiempo en el fondo de la sentadilla.">butt wink</span></strong>
+          y <strong>stance/toe-out</strong> (contexto, no puntua).</li>
+          <li><span class="badge b-in">Incluido</span> Reencuadre del valgo a
+          <strong><span class="term" title="Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.">FPPA</span></strong> (<span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> 2D), no abduccion 3D.</li>
+          <li><span class="badge b-in">Incluido</span> Validacion honesta: fiabilidad,
+          robustez, gating por calidad y <span class="term" title="Validacion &#x27;por grupos conocidos&#x27;: se crean a proposito casos buenos y casos defectuosos y se comprueba que la metrica los separa.">known-groups</span>.</li>
+          <li><span class="badge b-out">FUTURO</span> Validez concurrente / diagnostico:
+          requiere etiquetas de &ge;2 evaluadores expertos.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Glosario (lee esto si algun termino te suena a chino)</h2>
+        <p class="muted">Todos los terminos tecnicos que aparecen en el sitio, explicados
+        en una frase. A lo largo de las paginas, las palabras
+        <span class="term" title="asi se ve una pildora: pasa el raton para ver la definicion">subrayadas con puntitos</span>
+        muestran su definicion al pasar el raton.</p>
+        <dl class="glossary"><div class="row"><dt>pose markerless</dt><dd>Estimacion de la postura del cuerpo a partir de un video normal, sin sensores ni marcadores pegados a la piel; lo hace una red neuronal.</dd></div><div class="row"><dt>keypoint</dt><dd>Punto de articulacion que la red detecta en cada fotograma (hombro, cadera, rodilla, tobillo...). Jonan usa 17, el estandar COCO.</dd></div><div class="row"><dt>COCO-17</dt><dd>Conjunto estandar de 17 keypoints (la convencion mas comun en vision por computador) que define que articulaciones se detectan y en que orden.</dd></div><div class="row"><dt>FPPA</dt><dd>Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.</dd></div><div class="row"><dt>valgo</dt><dd>Cuando la rodilla colapsa hacia la linea media del cuerpo durante la sentadilla. Jonan lo mide como FPPA (en 2D, como screening).</dd></div><div class="row"><dt>ICC</dt><dd>Coeficiente de Correlacion Intraclase: numero de 0 a 1 que dice cuanto coincide una medida consigo misma al repetirla. 1 = identica siempre; &gt;0.90 = excelente.</dd></div><div class="row"><dt>SEM</dt><dd>Standard Error of Measurement: el &#x27;ruido&#x27; tipico de una medida, en sus propias unidades (grados, puntos). Cuanto menor, mas precisa la medida.</dd></div><div class="row"><dt>MDC</dt><dd>Minimal Detectable Change (MDC95): el cambio minimo que puede considerarse real y no ruido, con 95% de confianza. Por debajo de el, no te fies de la diferencia.</dd></div><div class="row"><dt>AUROC</dt><dd>Area bajo la curva ROC: probabilidad (0.5 a 1.0) de que el sistema ordene bien un caso bueno frente a uno malo. 1.0 = separacion perfecta; 0.5 = azar.</dd></div><div class="row"><dt>Cliff&#x27;s delta</dt><dd>Tamano de efecto no parametrico (de -1 a 1): cuanto se separan dos grupos. &gt;=0.47 se considera grande.</dd></div><div class="row"><dt>Cohen&#x27;s d</dt><dd>Tamano de efecto: cuantas desviaciones tipicas separan dos grupos. &gt;=0.8 es grande.</dd></div><div class="row"><dt>Bland-Altman</dt><dd>Grafico que compara dos medidas dibujando su diferencia frente a su media; muestra el sesgo y los &#x27;limites de acuerdo&#x27; (cuanto pueden discrepar).</dd></div><div class="row"><dt>known-groups</dt><dd>Validacion &#x27;por grupos conocidos&#x27;: se crean a proposito casos buenos y casos defectuosos y se comprueba que la metrica los separa.</dd></div><div class="row"><dt>test-retest</dt><dd>Repetir la misma medida varias veces sobre el mismo gesto para ver si da resultados estables (fiabilidad).</dd></div><div class="row"><dt>gating</dt><dd>Filtro de calidad: si la entrada es demasiado mala (oclusion, mala camara), el sistema se niega a dar un numero y pide regrabar, en vez de inventarlo.</dd></div><div class="row"><dt>ground-truth</dt><dd>La &#x27;verdad de referencia&#x27; medida con un metodo fiable (mocap, goniometro, experto). Jonan AUN no la tiene; por eso valida en modo honesto.</dd></div><div class="row"><dt>pose sintetica</dt><dd>Keypoints generados por un modelo matematico de la sentadilla, donde se conoce la verdad por construccion. Sustituye a YOLO para probar SOLO las reglas.</dd></div><div class="row"><dt>circular</dt><dd>Resultado &#x27;circular por construccion&#x27;: sale perfecto porque se mide con la misma regla con la que se genero el dato. No prueba exactitud sobre video real.</dd></div><div class="row"><dt>YOLOv8-pose</dt><dd>La red neuronal concreta que Jonan usa para detectar los 17 keypoints en cada fotograma del video.</dd></div><div class="row"><dt>screening</dt><dd>Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.</dd></div><div class="row"><dt>butt wink</dt><dd>Cuando la pelvis se &#x27;enrosca&#x27; hacia atras y la zona lumbar se flexiona antes de tiempo en el fondo de la sentadilla.</dd></div><div class="row"><dt>BSA</dt><dd>Back Squat Assessment: marco de evaluacion de la sentadilla (Myer 2014) en el que se inspira la agregacion de errores a una puntuacion.</dd></div></dl>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>

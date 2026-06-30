@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Las reglas a fondo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html" class="active"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">03 · metodos</p>
+        <h1>Las reglas a fondo</h1>
+        <p class="lead">Cada regla con su video del fallo, su senal geometrica, su umbral con fuente y el reframe FPPA.</p>
+      </header>
+      
+      <section>
+        <h2>Como piensa una regla</h2>
+        <p>Cada regla de Jonan hace siempre lo mismo en tres pasos: (1) <strong>mide</strong>
+        una senal geometrica por fotograma a partir de los <span class="term" title="Punto de articulacion que la red detecta en cada fotograma (hombro, cadera, rodilla, tobillo...). Jonan usa 17, el estandar COCO.">keypoint</span>s
+        (un angulo, una distancia, un tiempo), (2) la <strong>compara</strong> con un
+        umbral fundamentado en la literatura, y (3) si la senal cruza el umbral,
+        <strong>enciende</strong> un evento de error en esa repeticion. Todos los umbrales
+        viven en <code>config.py</code> (la unica fuente de verdad). Las reglas se activan
+        segun la vista: las de plano lateral en el video de lado, las frontales en el de
+        frente.</p>
+      </section>
+
+      <section>
+        <h2>Las 9 reglas de un vistazo</h2>
+        <table>
+          <thead><tr><th>Regla</th><th>Vista</th><th>Plano / estatus</th><th>Senal</th><th>Umbral</th><th>Fuente</th></tr></thead>
+          <tbody><tr><td><code>depth_angle</code><br><strong>Profundidad</strong></td><td>lateral</td><td>sagital &rarr; medida</td><td class="muted small">Shortfall = max(0, 110 - flexion de rodilla en el fondo)</td><td class="muted small">OK flexion &ge;110&deg; (paralelo); severe a shortfall 30&deg; (flexion 80&deg;)</td><td class="small">cook2014fms; straubpowers2024</td></tr><tr><td><code>knee_valgus</code><br><strong>FPPA (ex-valgo)</strong></td><td>frontal</td><td>frontal &rarr; screening</td><td class="muted small">Ratio (ankle-knee)/hip_width: proyeccion frontal de rodilla a linea media</td><td class="muted small">Equivale a FPPA pico &gt;13&deg; (Numata); limpio ~7-13&deg;</td><td class="small">numata_fppa; wade2023; myer2014bsa (maleolo medial)</td></tr><tr><td><code>trunk_tibia</code><br><strong>Tronco vs tibia</strong></td><td>lateral</td><td>sagital &rarr; medida</td><td class="muted small">Diferencia de inclinacion tronco-tibia respecto a la vertical en el fondo</td><td class="muted small">Banda -8&deg; a +5&deg; OK; flag fuera de -10&deg;/+10&deg;</td><td class="small">barrack2021; straubpowers2024</td></tr><tr><td><code>lateral_shift</code><br><strong>Lateral shift</strong></td><td>frontal</td><td>frontal &rarr; screening</td><td class="muted small">Desplazamiento pelvico medio-lateral normalizado a ancho de cadera</td><td class="muted small">Flag &gt;10% del ancho de cadera</td><td class="small">sigward2018</td></tr><tr><td><code>heel_rise</code><br><strong>Elevacion de talon</strong></td><td>lateral</td><td>sagital &rarr; medida/flag</td><td class="muted small">Despegue del tobillo respecto a su baseline normalizado a long. de pie</td><td class="muted small">Contacto pleno &lt;1-2%; flag en despegue claro</td><td class="small">cook2014fms; wblt_norms</td></tr><tr><td><code>tempo</code><br><strong>Tempo excentrico</strong></td><td>lateral</td><td>timing &rarr; medida (&ge;60 fps)</td><td class="muted small">Duracion de la fase excentrica y ratio ascenso:descenso</td><td class="muted small">ecc &ge;2 s, ratio &ge;2:1; flag si ecc &lt;1 s</td><td class="small">myer2014bsa (regla 2:1, NO la del 20%)</td></tr><tr><td><code>LR_ASYMMETRY</code><br><strong>Asimetria L-R [NUEVA]</strong></td><td>frontal</td><td>screening &rarr; flag</td><td class="muted small">Deficit de simetria = 1 - ISI/100 (excursion de rodilla + descenso de cadera por lado)</td><td class="muted small">Pass ISI &ge;90% (deficit &le;0.10); flag ISI &lt;85% (severe a 0.30)</td><td class="small">wellsandt2017 (90% LSI; flag, no clearance)</td></tr><tr><td><code>BUTT_WINK</code><br><strong>Butt wink [NUEVA]</strong></td><td>lateral</td><td>sagital &rarr; flag</td><td class="muted small">Grados de 'enrosque' lumbo-pelvico precoz (rodilla aun ~90&deg;)</td><td class="muted small">Pass &le;5&deg;; flag &gt;12&deg; (severe a 20&deg;); CAPA el bonus de profundidad</td><td class="small">straubpowers2024 (cortes provisionales, a afinar)</td></tr><tr><td><code>STANCE_CONTEXT</code><br><strong>Stance / toe-out [NUEVA]</strong></td><td>frontal</td><td>contexto &rarr; NO puntua</td><td class="muted small">Stance ratio (inter-tobillo / acromial) + toe-out estimado (cualitativo)</td><td class="muted small">No genera evento de error: solo contextualiza el FPPA</td><td class="small">straubpowers2024 (toe-out 30&deg; -50% momento; stance ancho +23%)</td></tr></tbody>
+          <caption>FIG. 03.1 &mdash; Las 9 reglas con senal/umbral/fuente (fuentes: shared/jonan-map.md, 03_metricas/output/missing-criteria.md).</caption>
+        </table>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Cada fila es una regla. 'Vista' dice en que video actua (lateral = de lado, frontal = de frente); 'Senal' es lo que mide; 'Umbral' es la linea que la dispara; 'Fuente' es el articulo cientifico que la justifica.</dd></div><div><dt>Que significa</dt><dd>Hay 6 reglas 'vivas' del sistema original y 3 nuevas (marcadas [NUEVA]). Las del plano lateral son medidas mas fiables; las frontales son screening. Stance/toe-out NO puntua: solo da contexto al valgo.</dd></div><div><dt>Por que importa</dt><dd>Es el indice de todo lo que Jonan sabe detectar. Abajo veras cada una en video, con su fallo animado y su umbral explicado.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Cada regla en video</h2>
+        <p class="muted">Para cada regla, una animacion del fallo y el bloque llano de
+        <strong>que mide / como lo mide / cuando salta</strong>. Recuerda: son figuras
+        <strong>sinteticas</strong> (generadas por ordenador) para ilustrar el mecanismo,
+        no grabaciones de una persona real.</p>
+        
+        <h3>Profundidad insuficiente (lateral)</h3>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/depth.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/depth.mp4).</video><figcaption>FIG. 03.2 &mdash; Profundidad insuficiente</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Si la rodilla llega a doblarse lo suficiente en el fondo de la sentadilla.</dd></div><div><dt>Que significa</dt><dd>Calcula la flexion de rodilla = 180 − angulo(cadera-rodilla-tobillo) en el frame mas profundo.</dd></div><div><dt>Por que importa</dt><dd>Cuando la senal cruza el umbral, la regla enciende un evento de error en esa repeticion (por eso en el video el momento del fallo se marca). Umbral: <strong>flexion objetivo ≥ 95° (shortfall &gt; 15° dispara)</strong>.</dd></div></dl></div>
+        
+        <h3>FPPA / valgo de rodilla (frontal)</h3>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/valgus_fppa.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/valgus_fppa.mp4).</video><figcaption>FIG. 03.3 &mdash; FPPA / valgo dinamico de rodilla</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Cuanto colapsa la rodilla hacia dentro respecto al tobillo durante la bajada.</dd></div><div><dt>Que significa</dt><dd>Mide (distancia tobillo−distancia rodilla a la linea media de cadera) normalizado por la anchura de cadera, por pierna.</dd></div><div><dt>Por que importa</dt><dd>Cuando la senal cruza el umbral, la regla enciende un evento de error en esa repeticion (por eso en el video el momento del fallo se marca). Umbral: <strong>FPPA &gt; 0.09 (≈ FPPA pico &gt;13°)</strong>.</dd></div></dl></div>
+        
+        <h3>Balance tronco-tibia (lateral)</h3>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/trunk_tibia.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/trunk_tibia.mp4).</video><figcaption>FIG. 03.4 &mdash; Balance torso-tibia</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Si el torso y la tibia se inclinan de forma equilibrada (no demasiado hip- ni knee-dominant).</dd></div><div><dt>Que significa</dt><dd>Mide el angulo del torso y el de la tibia respecto a la vertical y toma el valor absoluto de su diferencia en el fondo.</dd></div><div><dt>Por que importa</dt><dd>Cuando la senal cruza el umbral, la regla enciende un evento de error en esa repeticion (por eso en el video el momento del fallo se marca). Umbral: <strong>|torso − tibia| &gt; 10°</strong>.</dd></div></dl></div>
+        
+        <h3>Desplazamiento lateral (frontal)</h3>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/lateral_shift.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/lateral_shift.mp4).</video><figcaption>FIG. 03.5 &mdash; Desplazamiento lateral</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Si la cadera se va hacia un lado en vez de bajar centrada sobre los pies.</dd></div><div><dt>Que significa</dt><dd>Mide el desplazamiento del centro de cadera respecto a su baseline, normalizado por la anchura entre tobillos.</dd></div><div><dt>Por que importa</dt><dd>Cuando la senal cruza el umbral, la regla enciende un evento de error en esa repeticion (por eso en el video el momento del fallo se marca). Umbral: <strong>shift &gt; 5% del stance</strong>.</dd></div></dl></div>
+        
+        <h3>Elevacion del talon (lateral)</h3>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/heel_rise.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/heel_rise.mp4).</video><figcaption>FIG. 03.6 &mdash; Elevacion del talon</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Si el talon se despega del suelo en el fondo (proxy: subida del tobillo).</dd></div><div><dt>Que significa</dt><dd>Mide cuanto sube la Y del tobillo respecto a su posicion de pie, normalizado por la escala corporal.</dd></div><div><dt>Por que importa</dt><dd>Cuando la senal cruza el umbral, la regla enciende un evento de error en esa repeticion (por eso en el video el momento del fallo se marca). Umbral: <strong>elevacion &gt; 3% de la escala corporal</strong>.</dd></div></dl></div>
+        
+        <h3>Tempo de descenso (lateral)</h3>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/tempo.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/tempo.mp4).</video><figcaption>FIG. 03.7 &mdash; Tempo de descenso</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Si la bajada se hace a velocidad controlada y no como un rebote sin freno.</dd></div><div><dt>Que significa</dt><dd>Mide el tiempo desde que empieza el descenso hasta el punto mas bajo y lo compara con el rango 1–3 s.</dd></div><div><dt>Por que importa</dt><dd>Cuando la senal cruza el umbral, la regla enciende un evento de error en esa repeticion (por eso en el video el momento del fallo se marca). Umbral: <strong>bajada fuera del rango 1.0–3.0 s</strong>.</dd></div></dl></div>
+        
+        <h3>Asimetria izquierda-derecha (frontal)</h3>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/lr_asymmetry.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/lr_asymmetry.mp4).</video><figcaption>FIG. 03.8 &mdash; Asimetria izquierda-derecha</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Si una pierna trabaja mucho mas que la otra (excursion y reparto de profundidad).</dd></div><div><dt>Que significa</dt><dd>Compara la excursion de rodilla por lado con un indice de simetria (ISI); el peor lado manda.</dd></div><div><dt>Por que importa</dt><dd>Cuando la senal cruza el umbral, la regla enciende un evento de error en esa repeticion (por eso en el video el momento del fallo se marca). Umbral: <strong>simetria &lt; 90% (deficit &gt; 0.10)</strong>.</dd></div></dl></div>
+        
+        <h3>Butt wink / flexion lumbar precoz (lateral)</h3>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/butt_wink.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/butt_wink.mp4).</video><figcaption>FIG. 03.9 &mdash; Butt wink / flexion lumbar precoz</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Si la pelvis se retrovierte y la zona lumbar se flexiona ANTES del final del rango (proxy 2D).</dd></div><div><dt>Que significa</dt><dd>Ajusta el angulo lumbo-pelvico (hombro-cadera-rodilla) frente al progreso del descenso y mide su desviacion precoz.</dd></div><div><dt>Por que importa</dt><dd>Cuando la senal cruza el umbral, la regla enciende un evento de error en esa repeticion (por eso en el video el momento del fallo se marca). Umbral: <strong>desviacion precoz &gt; 5°</strong>.</dd></div></dl></div>
+        
+      </section>
+
+      <section>
+        <h2>El reframe valgo &rarr; <span class="term" title="Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.">FPPA</span> (honestidad, no negociable)</h2>
+        <div class="callout bad">
+          <h4>Por que se renombra, sin cambiar el computo</h4>
+          <p>El "valgo" medido desde una camara frontal es el <strong>FPPA (Frontal
+          Plane Projection Angle)</strong>: una <strong>proyeccion 2D en pantalla</strong>,
+          no el angulo real de abduccion de rodilla en 3D ni el momento/carga articular.
+          El FPPA mezcla aduccion/rotacion de cadera, posicion del pie y caida pelvica;
+          ningun criterio 2D aisla la abduccion 3D real, y el FPPA
+          <strong>sobrestima</strong> el movimiento frontal real. Por eso
+          <strong>no cambia nada del computo</strong> de <code>KNEE_VALGUS</code>: cambian
+          titulos, feedback y referencias para nombrarlo FPPA y describirlo como
+          <span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> 2D.</p>
+        </div>
+        <p class="muted">Stance/toe-out (<code>STANCE_CONTEXT</code>) acompana al FPPA como
+        contexto: un stance ancho o puntas poco abiertas aumentan el valgo aparente sin que
+        haya necesariamente deficit de control. Por eso el FPPA <strong>nunca</strong> se
+        penaliza sin leer el contexto de stance/angulo de pie.</p>
+      </section>
+
+      <section>
+        <h2>Correccion de atribucion: la "regla del 20%"</h2>
+        <div class="callout warn">
+          <h4>La "regla del deficit del 20%" NO esta en Myer 2014</h4>
+          <p>El Back Squat Assessment de Myer 2014 usa criterios <strong>binarios</strong>
+          (pasa/no pasa), no umbrales porcentuales de asimetria. El precedente real para
+          asimetria entre piernas es <strong>~10% de diferencia (90% LSI)</strong>
+          (Wellsandt 2017), usado como <em>flag</em>, no como alta clinica. La regla
+          <code>LR_ASYMMETRY</code> se ancla correctamente a ese 90% LSI.</p>
+        </div>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>

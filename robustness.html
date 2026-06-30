@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Robustez y limites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html" class="active"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">06 · robustez</p>
+        <h1>Robustez y limites</h1>
+        <p class="lead">Que pasa cuando la grabacion no es perfecta: donde y por que se degrada, y como el gating te protege.</p>
+      </header>
+      
+      <section>
+        <h2>¿Que pasa cuando la grabacion no es perfecta?</h2>
+        <p>En la vida real la camara tiembla, esta un poco torcida, graba a pocos fotogramas
+        o no ve un lado del cuerpo. Para saber donde se rompe Jonan, empeoramos la entrada
+        <strong>de un factor cada vez</strong> (manteniendo el resto igual) y medimos cuanto
+        se desvia el resultado. El punto donde el error se dispara define el
+        <strong>envelope operativo</strong>: las condiciones dentro de las cuales puedes
+        fiarte. Semilla maestra <code>42</code> (resultados
+        reproducibles).</p>
+        
+      <table>
+        <thead><tr><th>Eje</th><th class="num">Nivel max</th><th class="num">&Delta; FPPA</th><th class="num">&Delta; Depth (&deg;)</th><th>Nota</th></tr></thead>
+        <tbody>
+          <tr><td>Ruido de keypoints</td><td class="num">10 px</td><td class="num">0.1435</td><td class="num">2.3823</td><td class="muted small">temblor aleatorio de los puntos</td></tr>
+          <tr><td>Rotacion fuera de eje</td><td class="num">20&deg;</td><td class="num lose">0.3642</td><td class="num">0.0000</td><td class="muted small">la lateral apenas cambia; la frontal (FPPA) se degrada</td></tr>
+          <tr><td>Decimacion de fps</td><td class="num">15 fps</td><td class="num">0.0026</td><td class="num">1.2804</td><td class="muted small">depth sensible a fps bajo</td></tr>
+          <tr><td>Oclusion lado lejano</td><td class="num">on</td><td class="num">no medible</td><td class="num">no medible</td><td class="muted small">gating dispara (lado lejano oculto)</td></tr>
+        </tbody>
+        <caption>FIG. 06.1 &mdash; Degradacion al nivel maximo de cada eje (fuente: 05_experimentos/output/results/robustness.json). McGinley 2009: un error &gt;~5&deg; deja de ser medida.</caption>
+      </table>
+    
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Cuatro formas de estropear la entrada (ruido, camara torcida, menos fps, oclusion) y cuanto cambian la medida de FPPA y de profundidad en el peor nivel de cada una. 'No medible' = el sistema se niega a dar numero.</dd></div><div><dt>Que significa</dt><dd>La camara torcida castiga sobre todo al FPPA (frontal); los fps bajos castigan la profundidad (puede perderse el fotograma del fondo); el ruido moderado apenas afecta. La oclusion del lado oculto NO se mide: salta el filtro de calidad.</dd></div><div><dt>Por que importa</dt><dd>Te dice en que condiciones grabar para que el resultado valga: camara lo mas de frente/lado posible, suficientes fps, y sin que un lado del cuerpo quede tapado.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Las curvas de degradacion (E2)</h2>
+        <figure><img src="assets/robustness_noise.png" alt="Degradacion por ruido de keypoints (temblor gaussiano en px)."><figcaption>FIG. 06.2 &mdash; Degradacion por ruido de keypoints (temblor gaussiano en px).</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>El eje horizontal es cuanto ruido anadimos a los puntos (en pixeles); el vertical, cuanto se desvia la metrica respecto al caso limpio. Cada linea es una metrica.</dd></div><div><dt>Que significa</dt><dd>Las lineas suben despacio: con ruido moderado (hasta unos 6-8 px) el resultado se mantiene razonable. El sistema tolera bastante temblor del detector.</dd></div><div><dt>Por que importa</dt><dd>Significa que pequenas imprecisiones de YOLO no arruinan el analisis. Es una buena noticia para grabaciones caseras.</dd></div></dl></div>
+        <figure><img src="assets/robustness_offaxis.png" alt="Degradacion por camara fuera de eje (rotacion 2D de la proyeccion)."><figcaption>FIG. 06.3 &mdash; Degradacion por camara fuera de eje (rotacion 2D de la proyeccion).</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>El eje horizontal son los grados que giramos la camara respecto al plano ideal; el vertical, la desviacion de la metrica.</dd></div><div><dt>Que significa</dt><dd>El FPPA (frontal) sube rapido: una camara torcida deforma mucho la proyeccion frontal. La profundidad (lateral) aguanta mejor. Por eso el plano frontal es el punto debil del 2D.</dd></div><div><dt>Por que importa</dt><dd>Es la razon practica de colocar la camara lo mas de frente posible para el video frontal. Una torcida de 20&deg; ya cambia el FPPA de forma notable.</dd></div></dl></div>
+        <figure><img src="assets/robustness_fps.png" alt="Degradacion por decimacion de fps (60 -&gt; 30 -&gt; 15 fps)."><figcaption>FIG. 06.4 &mdash; Degradacion por decimacion de fps (60 -&gt; 30 -&gt; 15 fps).</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>El eje horizontal son los fotogramas por segundo (de 60 a 15); el vertical, la desviacion de la metrica.</dd></div><div><dt>Que significa</dt><dd>A 15 fps la profundidad se resiente: con tan pocos fotogramas puede perderse justo el instante mas profundo de la sentadilla. El tempo tambien sufre por la cuantizacion del tiempo.</dd></div><div><dt>Por que importa</dt><dd>Indica grabar a 30 fps o mas (60 ideal). Con menos, Jonan puede subestimar tu profundidad por no 'ver' el fondo del movimiento.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Envelope operativo: donde fiarte y donde no</h2>
+        <div class="grid g2">
+          <div class="card"><h3>Donde es fiable</h3>
+            <ul class="tight">
+              <li>Plano lateral (profundidad, tronco-tibia) del lado a camara: robusto a
+              ruido y rotacion moderada.</li>
+              <li>FPPA como screening con camara casi frontal (poca rotacion).</li>
+              <li>Tempo solo con fps suficiente; a 30 fps, margen de &plusmn;1 fotograma declarado.</li>
+            </ul>
+          </div>
+          <div class="card"><h3>Donde se degrada</h3>
+            <ul class="tight">
+              <li>FPPA con camara torcida: el error crece rapido.</li>
+              <li>Profundidad con fps muy bajo (15 fps): pierde el fotograma del fondo.</li>
+              <li>Lado lejano en vista lateral: ~2&times; error (Wade 2023) &rarr; <span class="term" title="Filtro de calidad: si la entrada es demasiado mala (oclusion, mala camara), el sistema se niega a dar un numero y pide regrabar, en vez de inventarlo.">gating</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Oclusion del lado lejano &rarr; "no medible" (<span class="term" title="Filtro de calidad: si la entrada es demasiado mala (oclusion, mala camara), el sistema se niega a dar un numero y pide regrabar, en vez de inventarlo.">gating</span>)</h2>
+        <div class="callout win">
+          <h4>Lo correcto: pedir regrabar, no inventar un numero</h4>
+          <p>Cuando el lado lejano queda por debajo del umbral de confianza, Jonan no
+          detecta bien las repeticiones y la profundidad se queda <strong>sin valor</strong>:
+          la metrica es <strong>no medible</strong> y el filtro de calidad salta. Esto es lo
+          correcto (pedir regrabar en vez de dar un numero falso), no un fallo. El gate "se
+          gana" su existencia: el error en frames marcados es &ge;1.5-2&times; el del caso
+          limpio.</p>
+        </div>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>El comportamiento del sistema cuando un lado del cuerpo queda tapado: en vez de un numero, devuelve 'no medible' y te pide regrabar.</dd></div><div><dt>Que significa</dt><dd>Es una decision de diseno: mas vale no responder que responder mal. El gating reconoce cuando la entrada no da garantias.</dd></div><div><dt>Por que importa</dt><dd>Para ti significa que un numero de Jonan, cuando aparece, ha pasado un control de calidad. Si la grabacion es mala, te lo dira en lugar de enganarte.</dd></div></dl></div>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Validacion honesta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html" class="active"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">04 · validacion</p>
+        <h1>Validacion honesta</h1>
+        <p class="lead">Por que no tenemos respuestas correctas todavia, y que SI podemos demostrar: fiabilidad, robustez y known-groups sobre pose sintetica.</p>
+      </header>
+      
+      <section>
+        <h2>El problema: no tenemos "respuestas correctas"</h2>
+        <p>Para demostrar que una herramienta mide bien, normalmente la comparas con un
+        <span class="term" title="La &#x27;verdad de referencia&#x27; medida con un metodo fiable (mocap, goniometro, experto). Jonan AUN no la tiene; por eso valida en modo honesto.">ground-truth</span>: una medida fiable de referencia (captura de movimiento 3D,
+        goniometro, o el juicio de varios expertos). <strong>Jonan todavia no tiene eso.</strong>
+        Asi que NO podemos afirmar que mida los angulos reales de una persona con exactitud.
+        En lugar de fingir que si, adoptamos el <strong>modo de validacion honesta</strong>.</p>
+        <div class="callout warn">
+          <h4>Como validamos sin ground-truth: pose sintetica</h4>
+          <p>Generamos <span class="term" title="Keypoints generados por un modelo matematico de la sentadilla, donde se conoce la verdad por construccion. Sustituye a YOLO para probar SOLO las reglas.">pose sintetica</span>: trayectorias de los 17
+          <span class="term" title="Punto de articulacion que la red detecta en cada fotograma (hombro, cadera, rodilla, tobillo...). Jonan usa 17, el estandar COCO.">keypoint</span>s creadas por un modelo matematico de la sentadilla,
+          donde <strong>conocemos la verdad por construccion</strong> (sabemos exactamente
+          cuanto valgo o cuanta profundidad pusimos). Esos keypoints se inyectan
+          <strong>antes de la capa de reglas</strong>, sustituyendo a <span class="term" title="La red neuronal concreta que Jonan usa para detectar los 17 keypoints en cada fotograma del video.">YOLOv8-pose</span>.
+          Asi validamos la <strong>capa de reglas y scoring</strong> &mdash;si convierten
+          bien la pose en numeros&mdash; sin que el ruido de la vision contamine el resultado.</p>
+        </div>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Que en vez de comparar Jonan contra una verdad externa (que no tenemos), le damos pose perfecta hecha a medida y comprobamos que las reglas hacen lo que deben.</dd></div><div><dt>Que significa</dt><dd>Es como probar una calculadora dandole sumas cuyo resultado ya conoces: compruebas la calculadora (las reglas), no tu vista al teclear (la camara/YOLO).</dd></div><div><dt>Por que importa</dt><dd>Marca exactamente que estamos probando: la logica, no la vision. Es el corazon de por que los resultados son honestos pero limitados.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Los tres estudios honestos</h2>
+        <div class="grid g3">
+          <div class="card"><div class="tick">E1</div><h3>Fiabilidad (<span class="term" title="Repetir la misma medida varias veces sobre el mismo gesto para ver si da resultados estables (fiabilidad).">test-retest</span>)</h3>
+            <p class="muted">Repite el mismo gesto k veces con micro-ruido del detector y
+            mide si los numeros salen estables: <strong><span class="term" title="Coeficiente de Correlacion Intraclase: numero de 0 a 1 que dice cuanto coincide una medida consigo misma al repetirla. 1 = identica siempre; &gt;0.90 = excelente.">ICC</span></strong>,
+            <strong><span class="term" title="Standard Error of Measurement: el &#x27;ruido&#x27; tipico de una medida, en sus propias unidades (grados, puntos). Cuanto menor, mas precisa la medida.">SEM</span></strong> y <strong><span class="term" title="Minimal Detectable Change (MDC95): el cambio minimo que puede considerarse real y no ruido, con 95% de confianza. Por debajo de el, no te fies de la diferencia.">MDC</span>95</strong> de los
+            angulos del lado y del score 0-100. Responde RQ1-RQ3.</p></div>
+          <div class="card"><div class="tick">E2</div><h3>Robustez (degradacion)</h3>
+            <p class="muted">Empeora la entrada de un factor cada vez (ruido, camara
+            torcida, menos fps, oclusion) y traza como cae la metrica. Tambien comprueba
+            que el <span class="term" title="Filtro de calidad: si la entrada es demasiado mala (oclusion, mala camara), el sistema se niega a dar un numero y pide regrabar, en vez de inventarlo.">gating</span> salta cuando debe. Responde RQ4-RQ6, RQ8.</p></div>
+          <div class="card"><div class="tick">E3</div><h3><span class="term" title="Validacion &#x27;por grupos conocidos&#x27;: se crean a proposito casos buenos y casos defectuosos y se comprueba que la metrica los separa.">known-groups</span> (constructo)</h3>
+            <p class="muted">Crea a proposito casos buenos y defectuosos y mide cuanto los
+            separa (<strong><span class="term" title="Tamano de efecto no parametrico (de -1 a 1): cuanto se separan dos grupos. &gt;=0.47 se considera grande.">Cliff&#x27;s delta</span></strong> y
+            <strong><span class="term" title="Tamano de efecto: cuantas desviaciones tipicas separan dos grupos. &gt;=0.8 es grande.">Cohen&#x27;s d</span></strong>). Es validez de
+            <em>constructo</em>: la "verdad" es el defecto que inyectamos. Responde RQ7.</p></div>
+        </div>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Las tres pruebas que SI podemos hacer sin ground-truth: E1 mira si Jonan es estable, E2 si aguanta entradas malas, E3 si distingue bien de mal.</dd></div><div><dt>Que significa</dt><dd>Juntas cubren las preguntas de fiabilidad, robustez y discriminacion. Lo que ninguna cubre es la exactitud sobre video real (eso necesita ground-truth).</dd></div><div><dt>Por que importa</dt><dd>Definen el alcance exacto de lo que se ha demostrado. Cuando leas un resultado en <a href='results.html'>05</a>, sabras a cual de estos tres estudios pertenece.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Mapa estudio &rarr; preguntas &rarr; estado</h2>
+        <table>
+          <thead><tr><th>Estudio</th><th>RQ que responde</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>E1 &mdash; Test-retest (fiabilidad)</td><td>RQ1, RQ2, RQ3</td><td><span class="badge b-in">AHORA</span></td></tr>
+            <tr><td>E2 &mdash; Robustez por degradacion</td><td>RQ4, RQ5, RQ6, RQ8</td><td><span class="badge b-in">AHORA</span></td></tr>
+            <tr><td>E3 &mdash; Known-groups (constructo)</td><td>RQ7</td><td><span class="badge b-in">AHORA</span></td></tr>
+            <tr><td>Transversal &mdash; pose &amp; honestidad</td><td>RQ9-RQ13</td><td><span class="badge b-in">AHORA</span></td></tr>
+            <tr><td>Diagnostico con expertos</td><td>RQ14, RQ15</td><td><span class="badge b-out">FUTURO</span></td></tr>
+          </tbody>
+          <caption>FIG. 04.1 &mdash; Mapa de estudios (fuente: 03_metricas/output/validation-protocol.md).</caption>
+        </table>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Que pregunta de investigacion (RQ) responde cada estudio y si esta resuelta AHORA o queda para el FUTURO.</dd></div><div><dt>Que significa</dt><dd>Todo lo medible sin ground-truth esta hecho (AHORA). Solo lo diagnostico (RQ14-15) queda pendiente, porque exige etiquetas de expertos que aun no existen.</dd></div><div><dt>Por que importa</dt><dd>Es la lista de tareas honesta: que ya se ha contestado y que falta. Nada se barre bajo la alfombra.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Lo que NO se reclama</h2>
+        <div class="callout bad">
+          <h4>Frontera honesta</h4>
+          <ul class="tight">
+            <li><strong>No validez concurrente.</strong> El sintetico prueba la capa de
+            REGLAS, no la de POSE: no demuestra que YOLO extraiga bien keypoints de video real.</li>
+            <li><strong>No exactitud sobre video real.</strong> <span class="term" title="La &#x27;verdad de referencia&#x27; medida con un metodo fiable (mocap, goniometro, experto). Jonan AUN no la tiene; por eso valida en modo honesto.">ground-truth</span>-por-construccion
+            demuestra consistencia interna, no que la app mida bien a una persona real.</li>
+            <li><strong>No carga 3D de rodilla.</strong> El <span class="term" title="Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.">FPPA</span> es screening 2D;
+            flaggea valgo pero no mide momento/carga.</li>
+            <li><strong>No diagnostico.</strong> Sensibilidad/especificidad, ROC vs experto,
+            kappa y calibracion siguen <span class="badge b-out">FUTURO</span>.</li>
+          </ul>
+        </div>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>

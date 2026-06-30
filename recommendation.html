@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Recomendacion y roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html" class="active"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">07 · recomendacion</p>
+        <h1>Recomendacion y roadmap</h1>
+        <p class="lead">Que usar hoy, que falta por validar y el camino a la validez concurrente.</p>
+      </header>
+      
+      <section>
+        <h2>Veredicto: ¿para que vale Jonan hoy?</h2>
+        <div class="callout">
+          <h4>Recomendacion honesta</h4>
+          <p>Jonan 2.0 es <strong>apto como herramienta de <span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> y educacion</strong>
+          de la tecnica de sentadilla. Sus reglas son fiables (ICC profundidad
+          0.999, FPPA 0.996) y robustas dentro de
+          su envelope. <strong>No</strong> es apto como dispositivo de diagnostico ni como
+          medida clinica de carga articular. En la practica: usa el plano lateral del lado a
+          camara como medida; el frontal (FPPA, lateral shift, asimetria) como screening con
+          su margen visible; y haz caso cuando niegue la puntuacion por calidad.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Roadmap: que falta para el siguiente nivel</h2>
+        <div class="grid g3">
+          <div class="card"><div class="tick">FUTURO</div><h3>Validar con expertos / mocap</h3>
+            <p class="muted">Recoger <span class="term" title="La &#x27;verdad de referencia&#x27; medida con un metodo fiable (mocap, goniometro, experto). Jonan AUN no la tiene; por eso valida en modo honesto.">ground-truth</span> (&ge;2 evaluadores ciegos,
+            idealmente mocap) para habilitar validez concurrente: sensibilidad/especificidad,
+            ROC, kappa, calibracion. Es el mayor desbloqueo de credibilidad.</p></div>
+          <div class="card"><div class="tick">CORTO</div><h3>Afinar <span class="term" title="Cuando la pelvis se &#x27;enrosca&#x27; hacia atras y la zona lumbar se flexiona antes de tiempo en el fondo de la sentadilla.">butt wink</span></h3>
+            <p class="muted">Los cortes de <code>BUTT_WINK</code> (5&deg;/12&deg;/20&deg;)
+            son provisionales. Calibrar contra clips conocidos y verificar el cap de profundidad.</p></div>
+          <div class="card"><div class="tick">MEDIO</div><h3>Subir el modelo de pose</h3>
+            <p class="muted">Pasar de yolov8n-pose a <strong>yolov8m/l-pose</strong> para
+            mejorar la calidad de keypoints del tren inferior, y re-medir robustez.</p></div>
+        </div>
+        <ul class="tight">
+          <li>Cerrar los P2 bajos deferidos (HUD dinamico, sidecar de altura, limpieza de uploads).</li>
+          <li>Ampliar el dataset sintetico (mas confusores, multi-defecto) y anadir clips reales de sanity-check.</li>
+          <li>Reducir la <span class="term" title="Resultado &#x27;circular por construccion&#x27;: sale perfecto porque se mide con la misma regla con la que se genero el dato. No prueba exactitud sobre video real.">circular</span>idad: medir con una convencion angular independiente de la generacion.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Respuestas a las preguntas de investigacion</h2>
+        <table>
+          <thead><tr><th>RQ</th><th>Pregunta</th><th>Respuesta</th></tr></thead>
+          <tbody>
+            <tr><td class="rq">RQ1-3</td><td>Fiabilidad / MDC / varianza de jitter</td><td>ICC excelente en sagital (profundidad 0.999) y bueno en score (0.773); MDC95 reportado. <span class="badge b-win">Si</span></td></tr>
+            <tr><td class="rq">RQ4-6</td><td>Degradacion / envelope / gate de calidad</td><td>Curvas por eje publicadas; el gate dispara en oclusion del lado lejano. <span class="badge b-win">Si</span></td></tr>
+            <tr><td class="rq">RQ7</td><td>Known-groups separa buenas vs defectuosas</td><td>AUROC 1.0, Cliff's &delta; 1.0, d &gt;&gt; 0.8 &mdash; pero <strong>circular</strong>. <span class="badge b-warn">Si, con caveat</span></td></tr>
+            <tr><td class="rq">RQ8</td><td>Error coherente con literatura de camara unica</td><td>Bandas compatibles con Ino/Wade/Bae como contexto. <span class="badge b-win">Si</span></td></tr>
+            <tr><td class="rq">RQ11</td><td>Umbrales fundamentados y citados</td><td>Cada umbral con fuente; "20%" corregido; valgo &rarr; FPPA. <span class="badge b-win">Si</span></td></tr>
+            <tr><td class="rq">RQ12</td><td>Que es medida vs screening</td><td>Sagital = medida; frontal = screening; declarado en docs y app. <span class="badge b-win">Si</span></td></tr>
+            <tr><td class="rq">RQ14-15</td><td>Diagnostico (sens/esp, calibracion)</td><td>Requiere etiquetas de expertos. <span class="badge b-out">FUTURO</span></td></tr>
+          </tbody>
+          <caption>FIG. 07.1 &mdash; Respuestas a RQ (fuentes: 01_framing/output/questions.md, 05_experimentos/output/metrics-summary.md).</caption>
+        </table>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Cada fila empareja una pregunta de investigacion (RQ) con su respuesta y un veredicto.</dd></div><div><dt>Que significa</dt><dd>Casi todas son 'Si'; la RQ7 lleva el aviso de 'circular' y las RQ14-15 quedan en FUTURO (necesitan expertos). Ningun 'Si' esconde sus condiciones.</dd></div><div><dt>Por que importa</dt><dd>Es el cierre honesto del proyecto: que preguntas estan respondidas, con que matices, y que queda por hacer.</dd></div></dl></div>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>

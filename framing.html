@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Criterios y umbrales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html" class="active"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">02 · framing</p>
+        <h1>Criterios y umbrales</h1>
+        <p class="lead">Que se considera &#x27;calidad profesional&#x27; y con que umbrales, decididos antes de medir, se juzga.</p>
+      </header>
+      
+      <section>
+        <h2>Como se decide si Jonan es "profesional"</h2>
+        <p>Antes de medir nada, fijamos <strong>con que se juzga</strong> la calidad de la
+        release. Asi nadie puede mover la porteria despues de chutar. Cada criterio tiene
+        un peso (cuanto cuenta); los pesos suman 100. La idea clave del modo honesto:
+        una herramienta de <span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> puede ser profesional si es
+        <strong>fiable, robusta y transparente</strong>, aunque todavia no tenga validez
+        contra mocap.</p>
+        <table>
+          <thead><tr><th>Criterio</th><th class="num">Peso</th><th>Importancia</th><th>Que mide</th></tr></thead>
+          <tbody><tr><td>Honestidad y transparencia cientifica</td><td class="num">18</td><td><div class="bar"><i style="width:100%"></i></div></td><td class="muted small">No sobre-afirmar; FPPA explicito; limitaciones y disclaimer visibles; citas correctas</td></tr><tr><td>Fiabilidad</td><td class="num">16</td><td><div class="bar"><i style="width:88%"></i></div></td><td class="muted small">Estabilidad test-retest del score y angulos (ICC/SEM/MDC)</td></tr><tr><td>Robustez / envelope operativo</td><td class="num">14</td><td><div class="bar"><i style="width:77%"></i></div></td><td class="muted small">Degradacion controlada y limites declarados</td></tr><tr><td>Reproducibilidad</td><td class="num">12</td><td><div class="bar"><i style="width:66%"></i></div></td><td class="muted small">Mismo input -&gt; mismo output, documentado</td></tr><tr><td>Correccion del codigo</td><td class="num">12</td><td><div class="bar"><i style="width:66%"></i></div></td><td class="muted small">Auditoria cerrada; sin codigo muerto; umbrales single-source</td></tr><tr><td>Cobertura biomecanica</td><td class="num">10</td><td><div class="bar"><i style="width:55%"></i></div></td><td class="muted small">6 reglas + asimetria/butt wink/stance, todas fundamentadas</td></tr><tr><td>Calidad de la etapa de pose</td><td class="num">8</td><td><div class="bar"><i style="width:44%"></i></div></td><td class="muted small">Calidad de keypoints y gating</td></tr><tr><td>Calidad del informe / docs</td><td class="num">6</td><td><div class="bar"><i style="width:33%"></i></div></td><td class="muted small">Estructura, figuras, navegabilidad</td></tr><tr><td>UX y seguridad de la app</td><td class="num">4</td><td><div class="bar"><i style="width:22%"></i></div></td><td class="muted small">a11y, validacion de entrada, sin path traversal</td></tr></tbody>
+          <caption>FIG. 02.1 &mdash; Criterios ponderados (fuente: 01_framing/output/criteria.md). Total = 100.</caption>
+        </table>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Una lista de 9 criterios. La columna Peso (suma 100) dice cuanto cuenta cada uno; la barra lo dibuja; la ultima columna explica que se evalua en cada criterio.</dd></div><div><dt>Que significa</dt><dd>El criterio con mas peso es la <strong>honestidad cientifica (18)</strong>, por encima incluso de la fiabilidad (16). Es una decision deliberada: preferimos decir la verdad sobre los limites antes que exhibir numeros bonitos.</dd></div><div><dt>Por que importa</dt><dd>Te dice por que valores se juega Jonan. Si te preguntas 'por que tanto enfasis en las limitaciones', aqui esta: es literalmente el criterio mas importante.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Umbrales de aceptacion (decididos ANTES de medir)</h2>
+        <p class="muted">Un umbral es la linea que separa 'aceptable' de 'no aceptable'.
+        Los pre-declaramos para no ajustar el liston a posteriori (norma de reporte
+        STARD/GRRAS). Cada umbral cita su fuente cientifica. Estado:
+        <span class="badge b-in">AHORA</span> medible en modo honesto /
+        <span class="badge b-out">FUTURO</span> requiere etiquetas de expertos.</p>
+
+        <h3>Fiabilidad y error de medida</h3>
+        <table>
+          <thead><tr><th>Metrica</th><th>Objetivo</th><th>Fuente</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>Test-retest <span class="term" title="Coeficiente de Correlacion Intraclase: numero de 0 a 1 que dice cuanto coincide una medida consigo misma al repetirla. 1 = identica siempre; &gt;0.90 = excelente.">ICC</span> (sagital y score)</td><td class="num">&ge;0.75 bueno &middot; &ge;0.90 excelente</td><td>Koo &amp; Li 2016</td><td><span class="badge b-in">AHORA</span></td></tr>
+            <tr><td><span class="term" title="Standard Error of Measurement: el &#x27;ruido&#x27; tipico de una medida, en sus propias unidades (grados, puntos). Cuanto menor, mas precisa la medida.">SEM</span> (angulos sagitales)</td><td class="num">&le;3&deg;</td><td>Koo &amp; Li 2016</td><td><span class="badge b-in">AHORA</span></td></tr>
+            <tr><td><span class="term" title="Minimal Detectable Change (MDC95): el cambio minimo que puede considerarse real y no ruido, con 95% de confianza. Por debajo de el, no te fies de la diferencia.">MDC</span>95 (angulos sagitales)</td><td class="num">&le;8&deg;</td><td>derivado de SEM</td><td><span class="badge b-in">AHORA</span></td></tr>
+            <tr><td>MDC95 del score 0-100</td><td class="num">reportado</td><td>GRRAS</td><td><span class="badge b-in">AHORA</span></td></tr>
+          </tbody>
+          <caption>FIG. 02.2 &mdash; Umbrales de fiabilidad (fuente: 01_framing/output/acceptance.md).</caption>
+        </table>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>El objetivo de estabilidad de las medidas: que el ICC supere 0.75 (bueno) o 0.90 (excelente), que el ruido tipico (SEM) sea pequeno (&le;3&deg;) y que el cambio minimo fiable (MDC95) no pase de 8&deg;.</dd></div><div><dt>Que significa</dt><dd>Traducido: queremos que si mides el mismo gesto dos veces, salga casi lo mismo, y que cualquier diferencia mayor que el MDC sea un cambio real, no ruido del sistema.</dd></div><div><dt>Por que importa</dt><dd>Sin esto, un numero no significa nada: no sabrias si una mejora de 3 puntos es progreso o casualidad. Estos umbrales hacen que las cifras de Jonan sean interpretables.</dd></div></dl></div>
+
+        <h3>Exactitud angular (encuadre 2/5/10&deg;)</h3>
+        <table>
+          <thead><tr><th>Banda de error</th><th>Interpretacion</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td class="num win">&le;5&deg; (sagital)</td><td>reportable como medida</td><td>McGinley 2009</td></tr>
+            <tr><td class="num">5-10&deg;</td><td>solo screening, con banda visible</td><td>McGinley 2009</td></tr>
+            <tr><td class="num lose">&gt;10&deg;</td><td>no mostrar numero</td><td>McGinley 2009</td></tr>
+            <tr><td class="num">~2.3-5&deg;</td><td>benchmark sagital de referencia (camara unica)</td><td>Ino 2023; OpenCap ~4.5&deg;</td></tr>
+          </tbody>
+          <caption>FIG. 02.3 &mdash; Encuadre de aceptacion (fuente: 01_framing/output/acceptance.md).</caption>
+        </table>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Tres bandas de error angular y que se permite hacer con cada una: por debajo de 5&deg; se puede ensenar el numero como 'medida'; entre 5 y 10&deg; solo como screening con su margen; por encima de 10&deg; no se ensena.</dd></div><div><dt>Que significa</dt><dd>Es un semaforo de confianza para los angulos. La cuarta fila recuerda que los mejores sistemas de camara unica rondan 2.3-5&deg; de error en el plano lateral; ese es el listo realista.</dd></div><div><dt>Por que importa</dt><dd>Evita que Jonan presuma de precision que no tiene. Marca exactamente cuando un numero es fiable y cuando solo es una orientacion.</dd></div></dl></div>
+
+        <h3>Plano frontal (<span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span>, NO medida) y <span class="term" title="Validacion &#x27;por grupos conocidos&#x27;: se crean a proposito casos buenos y casos defectuosos y se comprueba que la metrica los separa.">known-groups</span></h3>
+        <table>
+          <thead><tr><th>Metrica</th><th>Objetivo</th><th>Fuente</th></tr></thead>
+          <tbody>
+            <tr><td><span class="term" title="Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.">FPPA</span> / lateral shift &mdash; LoA</td><td class="num">&le;&plusmn;10&deg; y LoA-width &lt;35% del ROM</td><td>Wade 2023</td></tr>
+            <tr><td>Encuadre del valgo</td><td><strong>FPPA 2D</strong>, nunca abduccion 3D ni carga</td><td>Straub &amp; Powers 2024</td></tr>
+            <tr><td>Separacion buenas vs defectuosas</td><td class="num"><span class="term" title="Tamano de efecto no parametrico (de -1 a 1): cuanto se separan dos grupos. &gt;=0.47 se considera grande.">Cliff&#x27;s delta</span> &ge;0.47 / <span class="term" title="Tamano de efecto: cuantas desviaciones tipicas separan dos grupos. &gt;=0.8 es grande.">Cohen&#x27;s d</span> &ge;0.8</td><td>convencion</td></tr>
+          </tbody>
+          <caption>FIG. 02.4 &mdash; Frontal screening + known-groups (fuente: 01_framing/output/acceptance.md).</caption>
+        </table>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Los objetivos para las metricas frontales (valgo, desplazamiento lateral) y para la prueba de separar grupos buenos de malos (tamano de efecto Cliff's delta &ge;0.47, Cohen's d &ge;0.8).</dd></div><div><dt>Que significa</dt><dd>El plano frontal se acepta SOLO como screening, nunca como medida en grados, porque desde una sola camara sus margenes de error son grandes. Y para 'known-groups' exigimos que la separacion sea grande, no solo significativa.</dd></div><div><dt>Por que importa</dt><dd>Asi el sitio nunca te vende el valgo como una medida exacta de carga de rodilla: lo trata como lo que es, una senal de alerta.</dd></div></dl></div>
+
+        <div class="callout warn">
+          <h4>Regla de oro del informe</h4>
+          <p>Se publica <em>objetivo vs logrado</em> y se nombra explicitamente cada
+          incumplimiento. Quedarse corto en plano frontal o en lo diagnostico no es un
+          fallo del informe: es la verdad medida, dicha en voz alta.</p>
+        </div>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>

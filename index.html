@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan 2.0 &middot; Jonan 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan 2.0<small>Squat Form Analysis &middot; 2D monocular</small></div>
+    <ol>
+      <li><a href="index.html" class="active"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-06-30<br>
+      REV 2.0<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN 2.0
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">00 · inicio</p>
+        <h1>Jonan 2.0</h1>
+        <p class="lead">Analiza tu tecnica de sentadilla desde dos videos normales. Aqui esta como funciona, que mide y hasta donde se puede confiar.</p>
+      </header>
+      
+      <section>
+        <div class="callout">
+          <h4>Que es Jonan, en una frase</h4>
+          <p>Jonan es una aplicacion de escritorio que mira dos videos tuyos haciendo
+          sentadillas &mdash;uno de frente y otro de lado, con una sola camara&mdash; y
+          te dice <strong>como de buena es tu tecnica</strong>, con una puntuacion de 0 a
+          100 y consejos concretos. No necesita sensores ni gimnasio especial: solo dos
+          videos normales.</p>
+        </div>
+        <p class="muted">El truco es que convierte el video en numeros. Primero detecta
+        tu postura (<span class="term" title="Estimacion de la postura del cuerpo a partir de un video normal, sin sensores ni marcadores pegados a la piel; lo hace una red neuronal.">pose markerless</span>), luego mide angulos y
+        distancias, y por ultimo aplica reglas biomecanicas (profundidad, valgo de
+        rodilla, equilibrio del tronco...) para decidir que va bien y que no. Toda esta
+        documentacion explica <strong>que mide cada regla, con que umbral y por que se
+        puede confiar (o no) en cada numero</strong>.</p>
+        <div class="kpis"><div class="kpi"><div class="v">74</div><div class="l">hallazgos auditados</div></div><div class="kpi"><div class="v">40</div><div class="l">tests verdes (pytest)</div></div><div class="kpi"><div class="v">6 + 3</div><div class="l">reglas (vivas + nuevas)</div></div><div class="kpi"><div class="v">0.999</div><div class="l">ICC profundidad</div></div></div><p class="small muted">El <span class="term" title="Coeficiente de Correlacion Intraclase: numero de 0 a 1 que dice cuanto coincide una medida consigo misma al repetirla. 1 = identica siempre; &gt;0.90 = excelente.">ICC</span> (coeficiente de correlacion intraclase) va de 0 a 1 y mide cuanto coincide una medida consigo misma al repetirla: 1 = identica siempre, &gt;0.90 = excelente. Aqui 0.999 quiere decir que las reglas dan casi el mismo numero en repeticiones de la misma sentadilla. (Es fiabilidad, no exactitud: ver <a href="results.html">Resultados</a> y <a href="limitations.html">Limitaciones</a>.)</p>
+      </section>
+
+      <section>
+        <h2>Como funciona Jonan, en 6 pasos</h2>
+        <p class="muted">El video de abajo recorre toda la tuberia de analisis de
+        principio a fin. Debajo, cada paso explicado en palabras.</p>
+        <figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/pipeline.mp4" type="video/mp4">Tu navegador no puede reproducir este video (assets/pipeline.mp4).</video><figcaption>FIG. 00.1 &mdash; Pipeline completo: video -&gt; pose -&gt; senal -&gt; umbral -&gt; score 0-100.</figcaption></figure>
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>El video anima el recorrido de un par de grabaciones: a la izquierda entra el video, se dibujan los keypoints sobre el cuerpo, esos puntos se convierten en una curva por fotograma, la curva cruza un umbral y eso enciende un evento, y a la derecha la aguja del marcador se mueve hasta una puntuacion de 0 a 100.</dd></div><div><dt>Que significa</dt><dd>Es la cadena completa de Jonan: <strong>video &rarr; pose &rarr; senal &rarr; umbral/evento &rarr; frecuencia por pico &rarr; score</strong>. Cada flecha es una transformacion concreta, no magia: en cada paso hay geometria y umbrales que puedes auditar.</dd></div><div><dt>Por que importa</dt><dd>Si entiendes estos 6 pasos, entiendes Jonan entero. Todo lo demas de este sitio (reglas, umbrales, validacion) es detalle de uno de estos pasos.</dd></div></dl></div>
+        <div class="steps"><div class="step"><div class="badge-n"></div><div><h4>Grabas 2 videos</h4><p>Te grabas haciendo sentadillas con el movil o una webcam: una toma de frente y otra de lado. Nada de sensores ni trajes especiales.</p></div></div><div class="step"><div class="badge-n"></div><div><h4>Jonan detecta la pose</h4><p>Una red neuronal (<span class="term" title="La red neuronal concreta que Jonan usa para detectar los 17 keypoints en cada fotograma del video.">YOLOv8-pose</span>) localiza en cada fotograma 17 <span class="term" title="Punto de articulacion que la red detecta en cada fotograma (hombro, cadera, rodilla, tobillo...). Jonan usa 17, el estandar COCO.">keypoint</span>s (hombro, cadera, rodilla, tobillo...). Es <span class="term" title="Estimacion de la postura del cuerpo a partir de un video normal, sin sensores ni marcadores pegados a la piel; lo hace una red neuronal.">pose markerless</span>: postura sin marcadores.</p></div></div><div class="step"><div class="badge-n"></div><div><h4>De pose a senal por fotograma</h4><p>Con esos puntos calcula angulos y distancias por fotograma: cuanto se dobla la rodilla, cuanto se inclina el tronco, cuanto se va la cadera de lado. Cada gesto se convierte en una curva en el tiempo.</p></div></div><div class="step"><div class="badge-n"></div><div><h4>Umbral -> evento</h4><p>Cada regla compara su senal con un umbral fundamentado en la literatura. Cuando la senal lo cruza (p.ej. la rodilla colapsa mas de lo permitido), se genera un 'evento de error' en esa repeticion.</p></div></div><div class="step"><div class="badge-n"></div><div><h4>De evento a frecuencia y severidad</h4><p>Si un error aparece en muchas repeticiones, pesa mas. Jonan agrega los eventos por repeticion y por sesion y les asigna una severidad.</p></div></div><div class="step"><div class="badge-n"></div><div><h4>Score 0-100 + feedback</h4><p>Todo se resume en una puntuacion de 0 a 100 y en consejos concretos ('baja mas', 'controla la rodilla'), mas dos videos con el esqueleto dibujado.</p></div></div></div>
+      </section>
+
+      <section>
+        <div class="callout bad">
+          <h4>Lo mas importante que debes saber (honestidad)</h4>
+          <p>Jonan es muy <strong>consistente</strong>: medido sobre
+          <span class="term" title="Keypoints generados por un modelo matematico de la sentadilla, donde se conoce la verdad por construccion. Sustituye a YOLO para probar SOLO las reglas.">pose sintetica</span> (datos generados por ordenador con la
+          verdad conocida), sus reglas repiten casi identico (ICC profundidad 0.999)
+          y separan perfecto lo bueno de lo malo (<span class="term" title="Area bajo la curva ROC: probabilidad (0.5 a 1.0) de que el sistema ordene bien un caso bueno frente a uno malo. 1.0 = separacion perfecta; 0.5 = azar.">AUROC</span> = 1.0). PERO eso valida
+          <strong>la capa de reglas, no la de vision</strong>, y esa separacion perfecta es
+          <span class="term" title="Resultado &#x27;circular por construccion&#x27;: sale perfecto porque se mide con la misma regla con la que se genero el dato. No prueba exactitud sobre video real.">circular</span> por construccion (se mide con la misma regla con la
+          que se genero el dato). <strong>No</strong> demuestra exactitud sobre video real
+          de una persona. Ademas, el valgo se reporta como <span class="term" title="Frontal Plane Projection Angle: el angulo de la rodilla &#x27;hacia dentro&#x27; visto en pantalla desde la camara frontal. Es una proyeccion 2D, NO el angulo real en 3D.">FPPA</span>
+          (<span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> en 2D), nunca como carga 3D de la rodilla. El uso
+          diagnostico sigue siendo <span class="badge b-out">FUTURO</span>: requiere
+          etiquetas de expertos que aun no tenemos.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Resumen de la validacion</h2>
+        
+      <table>
+        <thead><tr><th>Estudio</th><th>Metrica clave</th><th class="num">Objetivo</th><th class="num">Logrado</th><th>Veredicto</th></tr></thead>
+        <tbody>
+          <tr><td>Fiabilidad (E1)</td><td>ICC(2,1) profundidad</td><td class="num">&ge;0.90</td><td class="num win">0.999</td><td><span class="badge b-win">PASS</span></td></tr>
+          <tr><td>Fiabilidad (E1)</td><td>ICC(2,1) FPPA pico</td><td class="num">&ge;0.90</td><td class="num win">0.996</td><td><span class="badge b-win">PASS</span></td></tr>
+          <tr><td>Fiabilidad (E1)</td><td>ICC(2,1) score 0-100</td><td class="num">&ge;0.75</td><td class="num">0.773</td><td><span class="badge b-win">PASS bueno</span></td></tr>
+          <tr><td>Known-groups (E3)</td><td>AUROC FPPA (valgo vs 0)</td><td class="num">&ge;0.90</td><td class="num win">1.000</td><td><span class="badge b-warn">PASS (circular)</span></td></tr>
+          <tr><td>Robustez (E2)</td><td>Oclusion lado lejano</td><td class="num">flag</td><td class="num">no medible</td><td><span class="badge b-win">gating OK</span></td></tr>
+        </tbody>
+        <caption>FIG. 00.2 &mdash; Resumen de validacion honesta (fuente: 05_experimentos/output/metrics-summary.md). Todas las metricas medibles cumplen su objetivo SOBRE POSE SINTETICA.</caption>
+      </table>
+    
+        <div class="explain"><dl><div><dt>Que muestra</dt><dd>Cada fila es un estudio. Las columnas comparan el <strong>objetivo</strong> que nos fijamos ANTES de medir con lo que realmente <strong>logramos</strong>, y dan un veredicto.</dd></div><div><dt>Que significa</dt><dd>Todas las metricas medibles cumplen su objetivo. El verde 'PASS (circular)' avisa de que ese 1.000 es perfecto por construccion, no porque hayamos probado video real. 'gating OK' significa que cuando la entrada es mala, el sistema acierta al negarse a dar un numero.</dd></div><div><dt>Por que importa</dt><dd>Es la foto rapida de 'que tan bien funciona Jonan y con que asteriscos'. Cada estudio se desarrolla en <a href='results.html'>05 Resultados</a> y <a href='validation.html'>04 Validacion</a>.</dd></div></dl></div>
+      </section>
+
+      <section>
+        <h2>Por donde seguir</h2>
+        <div class="grid g3">
+          <a class="navcard card" href="overview.html"><div class="n">SECCION 01</div><h3>Vision general</h3><p>Ir a la seccion 01.</p></a><a class="navcard card" href="framing.html"><div class="n">SECCION 02</div><h3>Criterios y umbrales</h3><p>Ir a la seccion 02.</p></a><a class="navcard card" href="methods.html"><div class="n">SECCION 03</div><h3>Las reglas a fondo</h3><p>Ir a la seccion 03.</p></a><a class="navcard card" href="validation.html"><div class="n">SECCION 04</div><h3>Validacion honesta</h3><p>Ir a la seccion 04.</p></a><a class="navcard card" href="results.html"><div class="n">SECCION 05</div><h3>Resultados y metricas</h3><p>Ir a la seccion 05.</p></a><a class="navcard card" href="robustness.html"><div class="n">SECCION 06</div><h3>Robustez y limites</h3><p>Ir a la seccion 06.</p></a><a class="navcard card" href="recommendation.html"><div class="n">SECCION 07</div><h3>Recomendacion y roadmap</h3><p>Ir a la seccion 07.</p></a><a class="navcard card" href="gallery.html"><div class="n">SECCION 08</div><h3>Galeria de fallos</h3><p>Ir a la seccion 08.</p></a><a class="navcard card" href="limitations.html"><div class="n">SECCION 09</div><h3>Limitaciones y uso</h3><p>Ir a la seccion 09.</p></a>
+        </div>
+      </section>
+    
+    </div>
+  </main>
+</div>
+</body>
+</html>
