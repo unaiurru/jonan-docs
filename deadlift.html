@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan &middot; Peso muerto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan<small>Sentadilla + Peso muerto &middot; 2D monocular</small></div>
+    <ol>
+      <li class="navsec">Sentadilla</li>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+      <li class="navsec">Peso muerto <b>2.1</b></li>
+      <li><a href="deadlift.html" class="active"><span class="num">10</span><span>Vision general</span></a></li>
+      <li><a href="deadlift-framing.html"><span class="num">11</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="deadlift-methods.html"><span class="num">12</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="deadlift-validation.html"><span class="num">13</span><span>Validacion honesta</span></a></li>
+      <li><a href="deadlift-results.html"><span class="num">14</span><span>Resultados y metricas</span></a></li>
+      <li><a href="deadlift-robustness.html"><span class="num">15</span><span>Robustez y limites</span></a></li>
+      <li><a href="deadlift-gallery.html"><span class="num">16</span><span>Galeria de fallos</span></a></li>
+      <li><a href="deadlift-limitations.html"><span class="num">17</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-07-01<br>
+      REV 2.1<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">10 · peso muerto</p>
+        <h1>Peso muerto</h1>
+        <p class="lead">Jonan 2.1 añade un segundo ejercicio. Misma tuberia, misma honestidad, ahora para el peso muerto convencional.</p>
+      </header>
+      <div class="callout"><h4>Que añade la version 2.1, en una frase</h4><p>La app pasa a ser <strong>multi-ejercicio</strong>: eliges &quot;Peso muerto&quot; en el selector y Jonan aplica <strong>10 reglas</strong> &mdash;6 de plano lateral y 4 de plano frontal&mdash; con el mismo motor, la misma segmentacion de repeticiones y el mismo score 0-100 que 2.0.</p></div><div class="kpis"><div class="kpi"><div class="v">10</div><div class="l">reglas (7 nuevas + 3 reuso)</div></div><div class="kpi"><div class="v">24</div><div class="l">tests nuevos (64 en total)</div></div><div class="kpi"><div class="v">0.999</div><div class="l">ICC tronco (test-retest)</div></div><div class="kpi"><div class="v">1.00</div><div class="l">AUROC known-groups*</div></div></div><p class='small muted'>*El AUROC de 1.00 es esperable y <span class="term" title="Resultado &#x27;circular por construccion&#x27;: sale perfecto porque se mide con la misma regla con la que se genero el dato. No prueba exactitud sobre video real.">circular</span> por construccion (pose <span class="term" title="Keypoints generados por un modelo matematico del gesto (aqui, del peso muerto), donde se conoce la verdad por construccion. Sustituye a YOLO para probar SOLO las reglas.">pose sintetica</span>); lo desarrolla <a href='deadlift-results.html'>14 Resultados</a>. El peso muerto es <strong>concentrico primero</strong> (arranca del suelo), pero la segmentacion de reps se reutiliza sin cambios: la cadera baja al montaje y sube en el tiron.</p><section><h2>El pipeline es el de siempre</h2><p class='muted'>Video &rarr; pose markerless &rarr; señal por fotograma &rarr; umbral/evento &rarr; frecuencia por pico &rarr; score. Lo unico que cambia entre sentadilla y peso muerto es <strong>que reglas se aplican</strong> (<code>get_rules(exercise, view)</code>).</p></section><div class="callout bad"><h4>Honestidad (lo que veras declarado en todo el sitio)</h4><p>La <strong>espalda redondeada</strong> real (flexion lumbar) <strong>no es medible</strong> con 17 keypoints, asi que se puntua un <strong>proxy 2D</strong> (<code>SPINE_FLEXION_PROXY</code>), en voz alta. La <strong>barra</strong> se aproxima por la muñeca. Los umbrales <code>dl_*</code> se fijaron mirando las distribuciones known-groups (no a ojo).</p></div><section><h2>Por donde seguir</h2><div class='grid g3'><a class="navcard card" href="deadlift-framing.html"><div class="n">SECCION 11</div><h3>Criterios y umbrales</h3><p>Ir a la seccion 11.</p></a><a class="navcard card" href="deadlift-methods.html"><div class="n">SECCION 12</div><h3>Las reglas a fondo</h3><p>Ir a la seccion 12.</p></a><a class="navcard card" href="deadlift-validation.html"><div class="n">SECCION 13</div><h3>Validacion honesta</h3><p>Ir a la seccion 13.</p></a><a class="navcard card" href="deadlift-results.html"><div class="n">SECCION 14</div><h3>Resultados y metricas</h3><p>Ir a la seccion 14.</p></a><a class="navcard card" href="deadlift-robustness.html"><div class="n">SECCION 15</div><h3>Robustez y limites</h3><p>Ir a la seccion 15.</p></a><a class="navcard card" href="deadlift-gallery.html"><div class="n">SECCION 16</div><h3>Galeria de fallos</h3><p>Ir a la seccion 16.</p></a><a class="navcard card" href="deadlift-limitations.html"><div class="n">SECCION 17</div><h3>Limitaciones y uso</h3><p>Ir a la seccion 17.</p></a></div></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

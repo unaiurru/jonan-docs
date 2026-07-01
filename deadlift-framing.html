@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan &middot; Criterios y umbrales — peso muerto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan<small>Sentadilla + Peso muerto &middot; 2D monocular</small></div>
+    <ol>
+      <li class="navsec">Sentadilla</li>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+      <li class="navsec">Peso muerto <b>2.1</b></li>
+      <li><a href="deadlift.html"><span class="num">10</span><span>Vision general</span></a></li>
+      <li><a href="deadlift-framing.html" class="active"><span class="num">11</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="deadlift-methods.html"><span class="num">12</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="deadlift-validation.html"><span class="num">13</span><span>Validacion honesta</span></a></li>
+      <li><a href="deadlift-results.html"><span class="num">14</span><span>Resultados y metricas</span></a></li>
+      <li><a href="deadlift-robustness.html"><span class="num">15</span><span>Robustez y limites</span></a></li>
+      <li><a href="deadlift-gallery.html"><span class="num">16</span><span>Galeria de fallos</span></a></li>
+      <li><a href="deadlift-limitations.html"><span class="num">17</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-07-01<br>
+      REV 2.1<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">11 · peso muerto · criterios</p>
+        <h1>Criterios y umbrales — peso muerto</h1>
+        <p class="lead">Que fallos se puntuan, con que umbral, y que se deja fuera por honestidad.</p>
+      </header>
+      <section><h2>Que se puntua (y que NO es medible)</h2><p class='muted'>10 reglas: 6 de plano lateral y 4 de plano frontal. Cada fallo se marca como medible, proxy de <span class="term" title="Cribado: detectar senales de alerta a groso modo, no medir con precision clinica. Las metricas frontales de Jonan son screening, no medida.">screening</span> o fuera de alcance. Los umbrales se leen de <code>config.py</code> (<code>dl_*</code>).</p><h3>Plano lateral (6)</h3><table><thead><tr><th>Regla</th><th>Que mide</th><th>Tipo</th><th>Correcto</th><th>Grave</th></tr></thead><tbody><tr><td><code>TRUNK_ANGLE_START</code></td><td>Inclinacion del tronco respecto a la vertical en el despegue. Banda correcta 22&ndash;55&deg;.</td><td>medible (screening)</td><td>desviacion &le; 5&deg;</td><td>&gt; 20&deg; fuera de banda</td></tr><tr><td><code>HIP_RISE_EARLY</code></td><td>Reparto del ascenso vertical cadera vs hombros al inicio del tiron.</td><td>medible</td><td>&le; 0.2</td><td>&gt; 0.6</td></tr><tr><td><code>SPINE_FLEXION_PROXY</code></td><td>Cuanto MAS se inclina el tronco durante el tiron que en el despegue.</td><td>PROXY 2D</td><td>&le; 8&deg;</td><td>&gt; 22&deg;</td></tr><tr><td><code>BAR_DRIFT</code></td><td>Distancia horizontal barra&ndash;mediopie durante el tiron.</td><td>PROXY</td><td>&le; 10%</td><td>&gt; 25%</td></tr><tr><td><code>LOCKOUT</code></td><td>Extension de cadera/rodilla en el bloqueo (target 172&deg;).</td><td>medible</td><td>faltan &le; 5&deg;</td><td>faltan &gt; 25&deg;</td></tr><tr><td><code>NECK_ALIGNMENT</code></td><td>Diferencia entre la inclinacion del tronco y la del cuello (mirar arriba).</td><td>screening 2D</td><td>&le; 12&deg;</td><td>&gt; 30&deg;</td></tr></tbody><caption>FIG. 11.1 — Reglas laterales del peso muerto y sus umbrales.</caption></table><div class="explain"><dl><div><dt>Que muestra</dt><dd>Las 6 reglas de plano sagital, con el umbral que separa correcto de grave.</dd></div><div><dt>Que significa</dt><dd>Varias son <strong>proxies</strong> (espalda, barra, cuello): miden una señal 2D que se aproxima al fallo real, no el fallo en 3D.</dd></div><div><dt>Por que importa</dt><dd>Fijar el umbral en <code>config.py</code> mantiene la invariante de fuente unica: ningun numero magico suelto en el codigo.</dd></div></dl></div></section><section><h2>Plano frontal (4)</h2><p class='muted'>Nueva: <code>BAR_TILT</code>. Reutilizadas de sentadilla: <code>KNEE_VALGUS</code>, <code>LR_ASYMMETRY</code>, <code>LATERAL_SHIFT</code>.</p><table><thead><tr><th>Regla</th><th>Que mide</th><th>Tipo</th><th>Correcto</th><th>Grave</th></tr></thead><tbody><tr><td><code>BAR_TILT</code></td><td>Inclinacion de la linea de hombros (proxy de la barra) durante el tiron.</td><td>proxy 2D</td><td>&le; 5&deg;</td><td>&gt; 15&deg;</td></tr></tbody><caption>FIG. 11.2 — Regla frontal nueva del peso muerto.</caption></table><table><thead><tr><th>Regla</th><th>Titulo</th><th>Vista</th><th>Por que transfiere</th></tr></thead><tbody><tr><td><code>LR_ASYMMETRY</code></td><td>Asimetria izquierda-derecha</td><td>frontal</td><td>Indice de simetria inter-miembro; fallo frontal independiente del ejercicio.</td></tr><tr><td><code>LATERAL_SHIFT</code></td><td>Desplazamiento lateral de cadera</td><td>frontal</td><td>Shift de cadera respecto al centro del stance.</td></tr><tr><td><code>KNEE_VALGUS</code></td><td>Valgo de rodilla (FPPA)</td><td>frontal</td><td>La rodilla que colapsa hacia dentro tambien ocurre en el peso muerto con carga; misma señal FPPA (screening 2D).</td></tr></tbody><caption>FIG. 11.3 — Reglas de sentadilla re-registradas para peso muerto.</caption></table></section><section><h2>Umbrales de aceptacion</h2><p class='muted'>Se <strong>heredan</strong> los de 2.0 (ICC&ge;0.75 bueno / &ge;0.90 excelente, SEM&le;3&deg;, MDC95&le;8&deg;, Cliff's &delta;&ge;0.47) y se pre-declaran antes de medir. El resultado medido esta en <a href='deadlift-results.html'>14 Resultados</a>.</p></section><div class="callout bad"><h4>Fuera de alcance (declarado)</h4><p><strong>Flexion lumbar real</strong> (requiere marcadores/3D), <strong>sumo y peso muerto rumano</strong> (biomecanica distinta) y <strong>tempo del tiron</strong> (prescripcion muy variable) quedan como <span class='badge b-out'>FUTURO</span>.</p></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

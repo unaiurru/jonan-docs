@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan &middot; Validacion honesta — peso muerto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan<small>Sentadilla + Peso muerto &middot; 2D monocular</small></div>
+    <ol>
+      <li class="navsec">Sentadilla</li>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+      <li class="navsec">Peso muerto <b>2.1</b></li>
+      <li><a href="deadlift.html"><span class="num">10</span><span>Vision general</span></a></li>
+      <li><a href="deadlift-framing.html"><span class="num">11</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="deadlift-methods.html"><span class="num">12</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="deadlift-validation.html" class="active"><span class="num">13</span><span>Validacion honesta</span></a></li>
+      <li><a href="deadlift-results.html"><span class="num">14</span><span>Resultados y metricas</span></a></li>
+      <li><a href="deadlift-robustness.html"><span class="num">15</span><span>Robustez y limites</span></a></li>
+      <li><a href="deadlift-gallery.html"><span class="num">16</span><span>Galeria de fallos</span></a></li>
+      <li><a href="deadlift-limitations.html"><span class="num">17</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-07-01<br>
+      REV 2.1<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">13 · peso muerto · validacion</p>
+        <h1>Validacion honesta — peso muerto</h1>
+        <p class="lead">Modo sin ground-truth: que se puede afirmar y que no, dicho en voz alta.</p>
+      </header>
+      <div class="callout bad"><h4>Como leer estos numeros sin engañarte</h4><p>Toda la validacion del peso muerto es sobre <span class="term" title="Keypoints generados por un modelo matematico del gesto (aqui, del peso muerto), donde se conoce la verdad por construccion. Sustituye a YOLO para probar SOLO las reglas.">pose sintetica</span>: keypoints generados por un modelo de la biomecanica del peso muerto, donde la <strong>verdad se conoce por construccion</strong>. Eso valida <strong>la capa de reglas, no la vision</strong> (YOLOv8). El ruido i.i.d. que inyectamos <strong>no</strong> es el error real de deteccion.</p></div><section><h2>Que valida y que no</h2><table><thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead><tbody><tr><td>¿Las reglas responden al fallo inyectado?</td><td>Si — lo mide known-groups</td></tr><tr><td>¿Son estables al repetir?</td><td>Si — lo mide test-retest (ICC/SEM/MDC)</td></tr><tr><td>¿Aguantan ruido/rotacion/fps?</td><td>Se reporta la degradacion (robustez)</td></tr><tr><td>¿Miden bien sobre VIDEO REAL?</td><td>No demostrado — requiere ground-truth [FUTURO]</td></tr><tr><td>¿La barra/columna se miden de verdad?</td><td>No — son proxies 2D declarados</td></tr></tbody><caption>FIG. 13.1 — Alcance honesto de la validacion.</caption></table></section><div class="callout bad"><h4>El asterisco de la circularidad</h4><p>La separacion casi perfecta que veras en <a href='deadlift-results.html'>Resultados</a> (AUROC=1.0) es <strong><span class="term" title="Resultado &#x27;circular por construccion&#x27;: sale perfecto porque se mide con la misma regla con la que se genero el dato. No prueba exactitud sobre video real.">circular</span></strong>: la pose se genera con la MISMA geometria angular con la que la regla la mide, asi que la regla 'acierta' por construccion. Es util para <strong>fijar los umbrales</strong> y comprobar que la regla reacciona, pero NO es prueba de exactitud sobre una persona real.</p></div><section><h2>Mismo marco honesto que 2.0</h2><p class='muted'>El arnes, las metricas (ICC, SEM, MDC, Cliff's &delta;, AUROC, Bland-Altman) y el criterio 'objetivo vs logrado' se reutilizan de la <a href='validation.html'>validacion de sentadilla</a>. Solo cambia el generador de pose (peso muerto) y las señales medidas.</p></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

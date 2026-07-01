@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan &middot; Galeria de fallos — peso muerto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan<small>Sentadilla + Peso muerto &middot; 2D monocular</small></div>
+    <ol>
+      <li class="navsec">Sentadilla</li>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+      <li class="navsec">Peso muerto <b>2.1</b></li>
+      <li><a href="deadlift.html"><span class="num">10</span><span>Vision general</span></a></li>
+      <li><a href="deadlift-framing.html"><span class="num">11</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="deadlift-methods.html"><span class="num">12</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="deadlift-validation.html"><span class="num">13</span><span>Validacion honesta</span></a></li>
+      <li><a href="deadlift-results.html"><span class="num">14</span><span>Resultados y metricas</span></a></li>
+      <li><a href="deadlift-robustness.html"><span class="num">15</span><span>Robustez y limites</span></a></li>
+      <li><a href="deadlift-gallery.html" class="active"><span class="num">16</span><span>Galeria de fallos</span></a></li>
+      <li><a href="deadlift-limitations.html"><span class="num">17</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-07-01<br>
+      REV 2.1<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">16 · peso muerto · galeria</p>
+        <h1>Galeria de fallos — peso muerto</h1>
+        <p class="lead">Cada fallo del peso muerto, animado: bueno vs fallo, con la regla disparando en vivo.</p>
+      </header>
+      <div class="callout bad"><h4>Como leer esta galeria</h4><p>Cada clip enseña el <strong>mismo tiron</strong> bien (verde) y con el fallo inyectado (rojo). El segmento implicado <strong>se pone rojo en el instante en que la regla dispara</strong> (señal &gt; umbral). Toda la pose es <span class="term" title="Keypoints generados por un modelo matematico del gesto (aqui, del peso muerto), donde se conoce la verdad por construccion. Sustituye a YOLO para probar SOLO las reglas.">pose sintetica</span>: ilustra la <strong>capa de reglas</strong>, no la deteccion de pose.</p></div><section><div class="fail"><div class="head"><h3>Angulo de tronco en el despegue</h3><span class="plane">lateral · sintetico</span></div><figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/dl_trunk_angle.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></figure><div class="body"><p>Si la cadera arranca demasiado alta (stiff-leg) o demasiado baja.</p><p class="muted">Inclinacion del tronco (hombro-cadera) respecto a la vertical en el despegue.</p><span class="thr">umbral: fuera de 22-55 deg · medido bueno=0.0 / fallo=15.0</span></div></div><div class="fail"><div class="head"><h3>La cadera sube antes que los hombros</h3><span class="plane">lateral · sintetico</span></div><figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/dl_hip_rise.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></figure><div class="body"><p>Si la cadera se dispara y el tronco se tumba al iniciar el tiron.</p><p class="muted">Compara cuanto sube la cadera vs los hombros en la primera mitad del tiron.</p><span class="thr">umbral: hip-share &gt; 0.2 · medido bueno=0.0 / fallo=0.9862</span></div></div><div class="fail"><div class="head"><h3>Proxy de espalda que cede</h3><span class="plane">lateral · sintetico</span></div><figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/dl_spine_proxy.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></figure><div class="body"><p>Si el tronco se tumba MAS durante el tiron que en el despegue (proxy 2D).</p><p class="muted">Aumento de inclinacion del tronco durante el tiron. NO mide la columna.</p><span class="thr">umbral: &gt; 8 deg extra · medido bueno=0.0 / fallo=8.6292</span></div></div><div class="fail"><div class="head"><h3>Deriva de la barra (proxy muñeca)</h3><span class="plane">lateral · sintetico</span></div><figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/dl_bar_drift.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></figure><div class="body"><p>Si la barra se separa del mediopie durante el tiron.</p><p class="muted">Distancia horizontal muñeca-tobillo / escala corporal (muñeca ~ barra).</p><span class="thr">umbral: &gt; 10% pierna · medido bueno=0.0 / fallo=0.2558</span></div></div><div class="fail"><div class="head"><h3>Bloqueo incompleto</h3><span class="plane">lateral · sintetico</span></div><figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/dl_lockout.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></figure><div class="body"><p>Si cadera y rodilla no terminan de extenderse al ponerse de pie.</p><p class="muted">Grados que faltan para extender del todo en el punto mas alto del tiron.</p><span class="thr">umbral: faltan &gt; 5 deg · medido bueno=0.0 / fallo=16.5658</span></div></div><div class="fail"><div class="head"><h3>Cuello fuera de linea (mirar arriba)</h3><span class="plane">lateral · sintetico</span></div><figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/dl_neck.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></figure><div class="body"><p>Si el cuello se extiende (mirar arriba) fuera de la linea del tronco.</p><p class="muted">Diferencia entre la inclinacion del tronco y la del cuello (hombro-nariz).</p><span class="thr">umbral: &gt; 12 deg · medido bueno=0.0 / fallo=35.0</span></div></div><div class="fail"><div class="head"><h3>Barra no nivelada</h3><span class="plane">frontal · sintetico</span></div><figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/dl_bar_tilt.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></figure><div class="body"><p>Si la barra sube inclinada: un hombro mas alto que el otro.</p><p class="muted">Inclinacion de la linea de hombros respecto a la horizontal (proxy de la barra).</p><span class="thr">umbral: &gt; 5 deg · medido bueno=0.0 / fallo=12.0948</span></div></div><div class="fail"><div class="head"><h3>Valgo de rodilla en el tiron</h3><span class="plane">frontal · sintetico</span></div><figure class="vid"><video controls loop muted playsinline width="100%" autoplay><source src="assets/dl_knee_valgus.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video></figure><div class="body"><p>Si las rodillas colapsan hacia dentro al iniciar el tiron.</p><p class="muted">Excursion medial de la rodilla respecto a cadera-tobillo (FPPA, screening 2D).</p><span class="thr">umbral: FPPA &gt; 0.09 · medido bueno=0.0 / fallo=0.4364</span></div></div></section><div class="explain"><dl><div><dt>Que muestra</dt><dd>5 videos, uno por fallo lateral del peso muerto, con bueno vs fallo en paralelo.</dd></div><div><dt>Que significa</dt><dd>El valor 'medido' es el pico real de la señal de cada regla (bueno &asymp; 0; el fallo supera el umbral). Los umbrales se leen de <code>config.py</code>.</dd></div><div><dt>Por que importa</dt><dd>Ver el fallo animado al lado del gesto correcto hace tangible que mide cada regla y cuando decide que hay error.</dd></div></dl></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

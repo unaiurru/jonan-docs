@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan &middot; Resultados y metricas — peso muerto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan<small>Sentadilla + Peso muerto &middot; 2D monocular</small></div>
+    <ol>
+      <li class="navsec">Sentadilla</li>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+      <li class="navsec">Peso muerto <b>2.1</b></li>
+      <li><a href="deadlift.html"><span class="num">10</span><span>Vision general</span></a></li>
+      <li><a href="deadlift-framing.html"><span class="num">11</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="deadlift-methods.html"><span class="num">12</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="deadlift-validation.html"><span class="num">13</span><span>Validacion honesta</span></a></li>
+      <li><a href="deadlift-results.html" class="active"><span class="num">14</span><span>Resultados y metricas</span></a></li>
+      <li><a href="deadlift-robustness.html"><span class="num">15</span><span>Robustez y limites</span></a></li>
+      <li><a href="deadlift-gallery.html"><span class="num">16</span><span>Galeria de fallos</span></a></li>
+      <li><a href="deadlift-limitations.html"><span class="num">17</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-07-01<br>
+      REV 2.1<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">14 · peso muerto · resultados</p>
+        <h1>Resultados y metricas — peso muerto</h1>
+        <p class="lead">Fiabilidad y known-groups medidos sobre pose sintetica. Cada numero, explicado.</p>
+      </header>
+      <div class="callout bad"><h4>Como leer estos numeros sin engañarte</h4><p>Todo es sobre pose sintetica: valida la <strong>capa de reglas, no la vision</strong>. La separacion casi perfecta (AUROC=1.0) es esperable y <strong><span class="term" title="Resultado &#x27;circular por construccion&#x27;: sale perfecto porque se mide con la misma regla con la que se genero el dato. No prueba exactitud sobre video real.">circular</span></strong>. NO es exactitud sobre video real.</p></div><section><h2>Fiabilidad: ¿da lo mismo si lo repites?</h2><figure class="dark"><img src="assets/dl_reliability_icc.png" alt="ICC(2,1) test-retest por metrica (target bueno 0.75 / excelente 0.90)."><figcaption>FIG. 14.1 &mdash; ICC(2,1) test-retest por metrica (target bueno 0.75 / excelente 0.90).</figcaption></figure><div class="explain"><dl><div><dt>Que muestra</dt><dd>Cada barra es el ICC de una señal al repetir la misma rep con micro-ruido.</dd></div><div><dt>Que significa</dt><dd>Todas superan 0.75; el angulo de tronco, la deriva y el bloqueo son <strong>excelentes</strong> (&ge;0.90). Es <em>fiabilidad</em> (estabilidad), no exactitud.</dd></div><div><dt>Por que importa</dt><dd>Sin fiabilidad no tiene sentido hablar de umbrales: si la medida bailara al repetir, ningun corte seria util.</dd></div></dl></div><table><thead><tr><th>Metrica</th><th>ICC(2,1)</th><th>SEM</th><th>MDC95</th><th>Veredicto</th></tr></thead><tbody><tr><td>Angulo de tronco (despegue)</td><td>0.999</td><td>0.29&deg;</td><td>0.81&deg;</td><td><span class='badge b-win'>excelente</span></td></tr><tr><td>Hip-share</td><td>0.956</td><td>—</td><td>—</td><td><span class='badge b-win'>bueno</span></td></tr><tr><td>Deriva de barra</td><td>0.998</td><td>—</td><td>—</td><td><span class='badge b-win'>excelente</span></td></tr><tr><td>Deficit de bloqueo</td><td>0.994</td><td>0.55&deg;</td><td>1.52&deg;</td><td><span class='badge b-win'>excelente</span></td></tr><tr><td>Score 0-100</td><td>0.970</td><td>—</td><td>—</td><td><span class='badge b-win'>excelente</span></td></tr></tbody><caption>FIG. 14.2 — Fiabilidad (fuente: 05/results/reliability.json).</caption></table></section><section><h2>Known-groups: ¿separa bueno de defectuoso?</h2><figure class="dark"><img src="assets/dl_known_groups.png" alt="Distribuciones bueno vs defectuoso para las 8 reglas puntuables."><figcaption>FIG. 14.3 &mdash; Distribuciones bueno vs defectuoso para las 8 reglas puntuables.</figcaption></figure><div class="explain"><dl><div><dt>Que muestra</dt><dd>Para cada regla, en verde los clips buenos y en rojo los del fallo inyectado.</dd></div><div><dt>Que significa</dt><dd>La separacion es total (<span class="term" title="Area bajo la curva ROC: probabilidad (0.5 a 1.0) de que el sistema ordene bien un caso bueno frente a uno malo. 1.0 = separacion perfecta; 0.5 = azar.">AUROC</span>=1.0, <span class="term" title="Tamano de efecto no parametrico (de -1 a 1): cuanto se separan dos grupos. &gt;=0.47 se considera grande.">Cliff&#x27;s delta</span>=1.0): la regla responde perfectamente al parametro que inyectamos.</dd></div><div><dt>Por que importa</dt><dd>Es <strong>circular</strong> (misma geometria para generar y medir). Sirve para <strong>fijar los umbrales</strong> donde separan, no para probar video real.</dd></div></dl></div><table><thead><tr><th>Regla</th><th>AUROC</th><th>Cliff's δ</th><th>Cohen's d</th><th>Veredicto</th></tr></thead><tbody><tr><td>trunk_angle_start</td><td>1.000</td><td>1.000</td><td>6.44</td><td><span class='badge b-warn'>PASS (circular)</span></td></tr><tr><td>hip_rise_early</td><td>1.000</td><td>1.000</td><td>23.51</td><td><span class='badge b-warn'>PASS (circular)</span></td></tr><tr><td>bar_drift</td><td>1.000</td><td>1.000</td><td>14.57</td><td><span class='badge b-warn'>PASS (circular)</span></td></tr><tr><td>lockout</td><td>1.000</td><td>1.000</td><td>4.16</td><td><span class='badge b-warn'>PASS (circular)</span></td></tr><tr><td>spine_flexion_proxy</td><td>1.000</td><td>1.000</td><td>5.43</td><td><span class='badge b-warn'>PASS (circular)</span></td></tr><tr><td>neck_alignment</td><td>1.000</td><td>1.000</td><td>9.61</td><td><span class='badge b-warn'>PASS (circular)</span></td></tr><tr><td>bar_tilt</td><td>1.000</td><td>1.000</td><td>7.93</td><td><span class='badge b-warn'>PASS (circular)</span></td></tr><tr><td>knee_valgus</td><td>1.000</td><td>1.000</td><td>10.94</td><td><span class='badge b-warn'>PASS (circular)</span></td></tr></tbody><caption>FIG. 14.4 — Known-groups (fuente: 05/results/known_groups.json).</caption></table></section><div class="callout bad"><h4>Que significa 'PASS (circular)'</h4><p>Cumple el objetivo (separa), pero el 1.000 es perfecto <strong>por construccion</strong>, no porque hayamos probado video real. Los umbrales <code>dl_*</code> de <code>config.py</code> se fijaron mirando justo estas distribuciones.</p></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

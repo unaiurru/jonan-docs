@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonan &middot; Las reglas a fondo — peso muerto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="side">
+    <div class="brand">Jonan<small>Sentadilla + Peso muerto &middot; 2D monocular</small></div>
+    <ol>
+      <li class="navsec">Sentadilla</li>
+      <li><a href="index.html"><span class="num">00</span><span>Inicio</span></a></li>
+      <li><a href="overview.html"><span class="num">01</span><span>Vision general</span></a></li>
+      <li><a href="framing.html"><span class="num">02</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="methods.html"><span class="num">03</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="validation.html"><span class="num">04</span><span>Validacion honesta</span></a></li>
+      <li><a href="results.html"><span class="num">05</span><span>Resultados y metricas</span></a></li>
+      <li><a href="robustness.html"><span class="num">06</span><span>Robustez y limites</span></a></li>
+      <li><a href="recommendation.html"><span class="num">07</span><span>Recomendacion y roadmap</span></a></li>
+      <li><a href="gallery.html"><span class="num">08</span><span>Galeria de fallos</span></a></li>
+      <li><a href="limitations.html"><span class="num">09</span><span>Limitaciones y uso</span></a></li>
+      <li class="navsec">Peso muerto <b>2.1</b></li>
+      <li><a href="deadlift.html"><span class="num">10</span><span>Vision general</span></a></li>
+      <li><a href="deadlift-framing.html"><span class="num">11</span><span>Criterios y umbrales</span></a></li>
+      <li><a href="deadlift-methods.html" class="active"><span class="num">12</span><span>Las reglas a fondo</span></a></li>
+      <li><a href="deadlift-validation.html"><span class="num">13</span><span>Validacion honesta</span></a></li>
+      <li><a href="deadlift-results.html"><span class="num">14</span><span>Resultados y metricas</span></a></li>
+      <li><a href="deadlift-robustness.html"><span class="num">15</span><span>Robustez y limites</span></a></li>
+      <li><a href="deadlift-gallery.html"><span class="num">16</span><span>Galeria de fallos</span></a></li>
+      <li><a href="deadlift-limitations.html"><span class="num">17</span><span>Limitaciones y uso</span></a></li>
+    </ol>
+    <div class="foot">
+      BUILD 2026-07-01<br>
+      REV 2.1<br>
+      MODO VALIDACION HONESTA<br>
+      SIN GROUND-TRUTH<br>
+      ICM &middot; JONAN
+    </div>
+  </nav>
+  <main>
+    <div class="wrap">
+      <header class="phead">
+        <div class="crosshair"></div>
+        <p class="kicker">12 · peso muerto · reglas</p>
+        <h1>Las reglas a fondo — peso muerto</h1>
+        <p class="lead">Que señal calcula cada regla, con que umbral, y donde esta el limite honesto.</p>
+      </header>
+      <section><h2>Las 6 reglas laterales, una a una</h2><p class='muted'>Todas miran el plano sagital, eligen el lado visible una vez por clip y suavizan las series. La segmentacion de reps es la misma que la de sentadilla: el <em>despegue</em> coincide con el fondo (cadera mas baja) y el <em>tiron</em> con el ascenso.</p><section><h3><code>TRUNK_ANGLE_START</code> — Angulo del tronco en el despegue <span class='badge b-win'>medible (screening)</span></h3><p>Inclinacion del tronco respecto a la vertical en el despegue. Banda correcta 22&ndash;55&deg;.</p><p class='thr' style='display:inline-block'>correcto: desviacion &le; 5&deg; &nbsp;·&nbsp; grave: &gt; 20&deg; fuera de banda</p><p class='muted'>Fuera de banda = cadera muy alta (stiff-leg) o muy baja (parece sentadilla).</p></section><section><h3><code>HIP_RISE_EARLY</code> — La cadera sube antes que los hombros <span class='badge b-win'>medible</span></h3><p>Reparto del ascenso vertical cadera vs hombros al inicio del tiron.</p><p class='thr' style='display:inline-block'>correcto: &le; 0.2 &nbsp;·&nbsp; grave: &gt; 0.6</p><p class='muted'>El clasico 'stripper deadlift': la cadera se dispara y la carga cae en la espalda baja.</p></section><section><h3><code>SPINE_FLEXION_PROXY</code> — Proxy de espalda que cede <span class='badge b-warn'>PROXY 2D</span></h3><p>Cuanto MAS se inclina el tronco durante el tiron que en el despegue.</p><p class='thr' style='display:inline-block'>correcto: &le; 8&deg; &nbsp;·&nbsp; grave: &gt; 22&deg;</p><p class='muted'>NO mide la columna (COCO-17 no tiene puntos lumbares): es screening, como el valgus&rarr;FPPA.</p></section><section><h3><code>BAR_DRIFT</code> — Deriva de la barra <span class='badge b-warn'>PROXY</span></h3><p>Distancia horizontal barra&ndash;mediopie durante el tiron.</p><p class='thr' style='display:inline-block'>correcto: &le; 10% &nbsp;·&nbsp; grave: &gt; 25%</p><p class='muted'>No hay keypoint de barra: la muñeca la aproxima; el tobillo aproxima el mediopie.</p></section><section><h3><code>LOCKOUT</code> — Bloqueo incompleto <span class='badge b-win'>medible</span></h3><p>Extension de cadera/rodilla en el bloqueo (target 172&deg;).</p><p class='thr' style='display:inline-block'>correcto: faltan &le; 5&deg; &nbsp;·&nbsp; grave: faltan &gt; 25&deg;</p><p class='muted'>Se toma la mejor extension alcanzada en el punto mas alto del tiron.</p></section><section><h3><code>NECK_ALIGNMENT</code> — Cuello fuera de linea <span class='badge b-win'>screening 2D</span></h3><p>Diferencia entre la inclinacion del tronco y la del cuello (mirar arriba).</p><p class='thr' style='display:inline-block'>correcto: &le; 12&deg; &nbsp;·&nbsp; grave: &gt; 30&deg;</p><p class='muted'>COCO-17 no mide la columna cervical; usa la nariz como direccion de la cabeza.</p></section></section><section><h2>Plano frontal: 1 nueva + 3 reutilizadas</h2><section><h3><code>BAR_TILT</code> — Barra no nivelada <span class='badge b-warn'>proxy 2D</span></h3><p>Inclinacion de la linea de hombros (proxy de la barra) durante el tiron.</p><p class='thr' style='display:inline-block'>correcto: &le; 5&deg; &nbsp;·&nbsp; grave: &gt; 15&deg;</p><p class='muted'>Un lado tira mas alto que el otro (tiron desigual). Proxy de la barra via hombros.</p></section><p class='muted'><code>KNEE_VALGUS</code> (valgo de rodilla, FPPA), <code>LR_ASYMMETRY</code> (simetria inter-miembro) y <code>LATERAL_SHIFT</code> (desplazamiento de cadera) son fallos de plano frontal independientes del ejercicio: la misma clase de sentadilla se re-registra bajo 'Peso muerto'. No se duplica codigo.</p></section><div class="callout bad"><h4>El proxy de espalda, en detalle (honestidad)</h4><p>Con 17 keypoints el 'tronco' es un unico segmento rigido hombro-cadera que no se curva: la flexion lumbar <strong>no es observable</strong>. Lo que si se ve es que, bajo carga, los hombros se hunden respecto a la cadera y el tronco se vuelve mas horizontal que en el despegue &mdash; la firma de que la espalda cede. Se puntua <strong>eso</strong> como bandera de screening, nunca como medida de la columna (Wade 2023: las proyecciones 2D sobreestiman el movimiento real).</p></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
